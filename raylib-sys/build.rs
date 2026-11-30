@@ -200,14 +200,12 @@ fn build_with_cmake(src_path: &str) {
         {
             builder.define("OPENGL_VERSION", "ES 2.0");
             println!("cargo:rustc-link-lib=GLESv2");
-            println!("cargo:rustc-link-lib=GLdispatch");
         }
 
         #[cfg(feature = "opengl_es_30")]
         {
             builder.define("OPENGL_VERSION", "ES 3.0");
             println!("cargo:rustc-link-lib=GLESv2");
-            println!("cargo:rustc-link-lib=GLdispatch");
         }
     }
 
