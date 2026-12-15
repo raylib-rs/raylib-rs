@@ -956,6 +956,46 @@ path = "examples/raygui/custom_file_dialog.rs"
 name = "property_list"
 path = "examples/raygui/property_list.rs"
 
+[[example]]
+name = "shapes_drag_puzzle"
+path = "examples/shapes/shapes_drag_puzzle.rs"
+
+[[example]]
+name = "shapes_outlines_testbed"
+path = "examples/shapes/shapes_outlines_testbed.rs"
+
+[[example]]
+name = "shapes_outlines_thickness"
+path = "examples/shapes/shapes_outlines_thickness.rs"
+
+[[example]]
+name = "shapes_polygon_lines"
+path = "examples/shapes/shapes_polygon_lines.rs"
+
+[[example]]
+name = "gl_scissor_shapes"
+path = "examples/others/gl_scissor_shapes.rs"
+
+[[example]]
+name = "textures_portal_window"
+path = "examples/textures/textures_portal_window.rs"
+
+[[example]]
+name = "text_animations"
+path = "examples/text/text_animations.rs"
+
+[[example]]
+name = "shaders_lights_bloom"
+path = "examples/shaders/shaders_lights_bloom.rs"
+
+[[example]]
+name = "models_mesh_uv_painting"
+path = "examples/models/models_mesh_uv_painting.rs"
+
+[[example]]
+name = "models_procedural_decals"
+path = "examples/models/models_procedural_decals.rs"
+
 [[bin]]
 name = "gen-thumbnails"
 path = "src/bin/gen_thumbnails.rs"
