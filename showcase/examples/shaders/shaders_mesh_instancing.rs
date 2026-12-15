@@ -1,19 +1,19 @@
 /*******************************************************************************************
-*
-*   raylib [shaders] example - mesh instancing
-*
-*   Example complexity rating: [★★★★] 4/4
-*
-*   Example originally created with raylib 3.7, last time updated with raylib 4.2
-*
-*   Example contributed by seanpringle (@seanpringle) and reviewed by Max (@moliad) and Ramon Santamaria (@raysan5)
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2020-2025 seanpringle (@seanpringle), Max (@moliad) and Ramon Santamaria (@raysan5)
-*
-********************************************************************************************/
+ *
+ *   raylib [shaders] example - mesh instancing
+ *
+ *   Example complexity rating: [★★★★] 4/4
+ *
+ *   Example originally created with raylib 3.7, last time updated with raylib 4.2
+ *
+ *   Example contributed by seanpringle (@seanpringle) and reviewed by Max (@moliad) and Ramon Santamaria (@raysan5)
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2020-2025 seanpringle (@seanpringle), Max (@moliad) and Ramon Santamaria (@raysan5)
+ *
+ ********************************************************************************************/
 
 use raylib::core::shaders::RaylibShader;
 use raylib::ffi;

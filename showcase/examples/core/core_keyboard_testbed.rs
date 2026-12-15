@@ -1,20 +1,20 @@
 /*******************************************************************************************
-*
-*   raylib [core] example - keyboard testbed
-*
-*   Example complexity rating: [★★☆☆] 2/4
-*
-*   NOTE: raylib defined keys refer to ENG-US Keyboard layout,
-*   mapping to other layouts is up to the user
-*
-*   Example originally created with raylib 5.6, last time updated with raylib 5.6
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2026 Ramon Santamaria (@raysan5)
-*
-********************************************************************************************/
+ *
+ *   raylib [core] example - keyboard testbed
+ *
+ *   Example complexity rating: [★★☆☆] 2/4
+ *
+ *   NOTE: raylib defined keys refer to ENG-US Keyboard layout,
+ *   mapping to other layouts is up to the user
+ *
+ *   Example originally created with raylib 5.6, last time updated with raylib 5.6
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2026 Ramon Santamaria (@raysan5)
+ *
+ ********************************************************************************************/
 
 use raylib::prelude::*;
 use raylib_showcase::SourceViewer;

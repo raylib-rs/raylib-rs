@@ -242,7 +242,7 @@ fn build_with_cmake(src_path: &str) {
                 .last()
                 .expect("Could not get abi version. Is ANDROID_PLATFORM valid?");
             let toolchain_file =
-                format!("{}/build/cmake/android.toolchain.cmake", &android_ndk_home);
+                format!("{}/build/cmake/android.toolchain.cmake", android_ndk_home);
             // Detect ANDROID_ABI using the target triple
             let android_arch_abi = match target.as_str() {
                 "aarch64-linux-android" => "arm64-v8a",
@@ -548,26 +548,26 @@ fn main() {
     }
     let target = env::var("TARGET").expect("Cargo build scripts always have TARGET");
 
-    if target.contains("wasm32-unknown-emscripten") {
-        if let Err(e) = env::var("EMCC_CFLAGS") {
-            if e == std::env::VarError::NotPresent {
-                panic!(
-                    "\nYou must have to set EMCC_CFLAGS yourself to compile for WASM.\n{}{}\"\n",
+    if target.contains("wasm32-unknown-emscripten")
+        && let Err(e) = env::var("EMCC_CFLAGS")
+    {
+        if e == std::env::VarError::NotPresent {
+            panic!(
+                "\nYou must have to set EMCC_CFLAGS yourself to compile for WASM.\n{}{}\"\n",
+                {
+                    #[cfg(target_family = "windows")]
                     {
-                        #[cfg(target_family = "windows")]
-                        {
-                            "set EMCC_CFLAGS="
-                        }
-                        #[cfg(not(target_family = "windows"))]
-                        {
-                            "export EMCC_CFLAGS="
-                        }
-                    },
-                    "\"-O3 -sUSE_GLFW=3 -sASSERTIONS=1 -sWASM=1 -sASYNCIFY -sGL_ENABLE_GET_PROC_ADDRESS=1\""
-                );
-            } else {
-                panic!("\nError regarding EMCC_CFLAGS: {e:?}\n");
-            }
+                        "set EMCC_CFLAGS="
+                    }
+                    #[cfg(not(target_family = "windows"))]
+                    {
+                        "export EMCC_CFLAGS="
+                    }
+                },
+                "\"-O3 -sUSE_GLFW=3 -sASSERTIONS=1 -sWASM=1 -sASYNCIFY -sGL_ENABLE_GET_PROC_ADDRESS=1\""
+            );
+        } else {
+            panic!("\nError regarding EMCC_CFLAGS: {e:?}\n");
         }
     }
 

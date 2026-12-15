@@ -1,19 +1,19 @@
 /*******************************************************************************************
-*
-*   raylib [core] example - automation events
-*
-*   Example complexity rating: [★★★☆] 3/4
-*
-*   Example originally created with raylib 5.0, last time updated with raylib 5.0
-*
-*   Example based on 2d_camera_platformer example by arvyy (@arvyy)
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2023-2025 Ramon Santamaria (@raysan5)
-*
-********************************************************************************************/
+ *
+ *   raylib [core] example - automation events
+ *
+ *   Example complexity rating: [★★★☆] 3/4
+ *
+ *   Example originally created with raylib 5.0, last time updated with raylib 5.0
+ *
+ *   Example based on 2d_camera_platformer example by arvyy (@arvyy)
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2023-2025 Ramon Santamaria (@raysan5)
+ *
+ ********************************************************************************************/
 
 use raylib::prelude::*;
 use raylib_showcase::SourceViewer;
@@ -126,28 +126,27 @@ fn main() {
 
             // Supports loading .rgs style files (text or binary) and .png style palette images
             let paths: Vec<&str> = dropped_files.iter().collect();
-            if let Some(first) = paths.first() {
-                if rl.is_file_extension(*first, ".txt;.rae") {
-                    drop(aelist); // UnloadAutomationEventList via RAII
-                    aelist = rl.load_automation_event_list(Some(std::path::PathBuf::from(*first)));
+            if let Some(first) = paths.first()
+                && rl.is_file_extension(*first, ".txt;.rae")
+            {
+                drop(aelist); // UnloadAutomationEventList via RAII
+                aelist = rl.load_automation_event_list(Some(std::path::PathBuf::from(*first)));
 
-                    event_recording = false;
+                event_recording = false;
 
-                    // Reset scene state to play
-                    event_playing = true;
-                    play_frame_counter = 0;
-                    current_play_frame = 0;
+                // Reset scene state to play
+                event_playing = true;
+                play_frame_counter = 0;
+                current_play_frame = 0;
 
-                    player.position = Vector2::new(400.0, 280.0);
-                    player.speed = 0.0;
-                    player.can_jump = false;
+                player.position = Vector2::new(400.0, 280.0);
+                player.speed = 0.0;
+                player.can_jump = false;
 
-                    camera.target = player.position;
-                    camera.offset =
-                        Vector2::new(screen_width as f32 / 2.0, screen_height as f32 / 2.0);
-                    camera.rotation = 0.0;
-                    camera.zoom = 1.0;
-                }
+                camera.target = player.position;
+                camera.offset = Vector2::new(screen_width as f32 / 2.0, screen_height as f32 / 2.0);
+                camera.rotation = 0.0;
+                camera.zoom = 1.0;
             }
 
             drop(dropped_files); // Unload filepaths from memory

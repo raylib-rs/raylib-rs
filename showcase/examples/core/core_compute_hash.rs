@@ -1,17 +1,17 @@
 /*******************************************************************************************
-*
-*   raylib [core] example - compute hash
-*
-*   Example complexity rating: [★★☆☆] 2/4
-*
-*   Example originally created with raylib 6.0, last time updated with raylib 6.0
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2025 Ramon Santamaria (@raysan5)
-*
-********************************************************************************************/
+ *
+ *   raylib [core] example - compute hash
+ *
+ *   Example complexity rating: [★★☆☆] 2/4
+ *
+ *   Example originally created with raylib 6.0, last time updated with raylib 6.0
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2025 Ramon Santamaria (@raysan5)
+ *
+ ********************************************************************************************/
 
 use raylib::core::data::encode_data_base64;
 use raylib::core::hashes::{compute_crc32, compute_md5, compute_sha1, compute_sha256};

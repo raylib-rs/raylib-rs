@@ -1,22 +1,22 @@
 /*******************************************************************************************
-*
-*   raylib [others] example - standalone
-*
-*   rlgl library is an abstraction layer for multiple OpenGL versions (1.1, 2.1, 3.3 Core, ES 2.0)
-*   that provides a pseudo-OpenGL 1.1 immediate-mode style API (rlVertex, rlTranslate, rlRotate...)
-*
-*   Example complexity rating: [★★★★] 4/4
-*
-*   Example originally created with raylib 1.6, last time updated with raylib 4.0
-*
-*   WARNING: This example is intended only for PLATFORM_DESKTOP and OpenGL 3.3 Core profile
-*       It could work on other platforms if redesigned for those platforms (out-of-scope)
-*
-*   LICENSE: zlib/libpng
-*
-*   Copyright (c) 2014-2025 Ramon Santamaria (@raysan5)
-*
-********************************************************************************************/
+ *
+ *   raylib [others] example - standalone
+ *
+ *   rlgl library is an abstraction layer for multiple OpenGL versions (1.1, 2.1, 3.3 Core, ES 2.0)
+ *   that provides a pseudo-OpenGL 1.1 immediate-mode style API (rlVertex, rlTranslate, rlRotate...)
+ *
+ *   Example complexity rating: [★★★★] 4/4
+ *
+ *   Example originally created with raylib 1.6, last time updated with raylib 4.0
+ *
+ *   WARNING: This example is intended only for PLATFORM_DESKTOP and OpenGL 3.3 Core profile
+ *       It could work on other platforms if redesigned for those platforms (out-of-scope)
+ *
+ *   LICENSE: zlib/libpng
+ *
+ *   Copyright (c) 2014-2025 Ramon Santamaria (@raysan5)
+ *
+ ********************************************************************************************/
 
 // idiomatic: the upstream C example bypasses raylib's window/timing layer and drives
 // GLFW + rlgl directly to prove rlgl is usable standalone. The safe `raylib::rlgl`

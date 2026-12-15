@@ -1,19 +1,19 @@
 /*******************************************************************************************
-*
-*   raylib [shapes] example - top down lights
-*
-*   Example complexity rating: [★★★★] 4/4
-*
-*   Example originally created with raylib 4.2, last time updated with raylib 4.2
-*
-*   Example contributed by Jeffery Myers (@JeffM2501) and reviewed by Ramon Santamaria (@raysan5)
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2022-2025 Jeffery Myers (@JeffM2501)
-*
-********************************************************************************************/
+ *
+ *   raylib [shapes] example - top down lights
+ *
+ *   Example complexity rating: [★★★★] 4/4
+ *
+ *   Example originally created with raylib 4.2, last time updated with raylib 4.2
+ *
+ *   Example contributed by Jeffery Myers (@JeffM2501) and reviewed by Ramon Santamaria (@raysan5)
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2022-2025 Jeffery Myers (@JeffM2501)
+ *
+ ********************************************************************************************/
 
 use raylib::prelude::*;
 use raylib_showcase::SourceViewer;
@@ -184,20 +184,15 @@ fn main() {
                     reason = "C-parity: mirrors the C for (i = 0; i < n; i++) indexed loop"
                 )]
                 for i in 0..MAX_LIGHTS {
-                    if lights[i].active {
-                        if let Some(mask) = lights[i].mask.as_ref() {
-                            t.draw_texture_rec(
-                                mask.texture(),
-                                Rectangle::new(
-                                    0.0,
-                                    0.0,
-                                    screen_width as f32,
-                                    -(screen_height as f32),
-                                ),
-                                Vector2::zero(),
-                                Color::WHITE,
-                            );
-                        }
+                    if lights[i].active
+                        && let Some(mask) = lights[i].mask.as_ref()
+                    {
+                        t.draw_texture_rec(
+                            mask.texture(),
+                            Rectangle::new(0.0, 0.0, screen_width as f32, -(screen_height as f32)),
+                            Vector2::zero(),
+                            Color::WHITE,
+                        );
                     }
                 }
 
@@ -252,6 +247,10 @@ fn main() {
         }
 
         if show_lines {
+            #[expect(
+                clippy::needless_range_loop,
+                reason = "C-parity: mirrors the C for (i = 0; i < n; i++) indexed loop"
+            )]
             for s in 0..(lights[0].shadow_count as usize) {
                 d.draw_triangle_fan(&lights[0].shadows[s].vertices, Color::DARKPURPLE);
             }
@@ -491,6 +490,10 @@ fn draw_light_mask(
     }
 
     // Draw the shadows to the alpha mask
+    #[expect(
+        clippy::needless_range_loop,
+        reason = "C-parity: mirrors the C for (i = 0; i < n; i++) indexed loop"
+    )]
     for i in 0..(lights[slot].shadow_count as usize) {
         t.draw_triangle_fan(&lights[slot].shadows[i].vertices, Color::WHITE);
     }

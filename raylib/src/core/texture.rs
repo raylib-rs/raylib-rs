@@ -409,7 +409,7 @@ impl Image {
             let image_data = ffi::LoadImageColors(self.0);
             let image_data_len = (self.width * self.height) as usize;
             ImageColors(ManuallyDrop::new(Box::from_raw(
-                std::slice::from_raw_parts_mut(image_data as *mut _, image_data_len),
+                std::ptr::slice_from_raw_parts_mut(image_data as *mut _, image_data_len),
             )))
         }
     }
@@ -451,7 +451,7 @@ impl Image {
             let image_data =
                 ffi::LoadImagePalette(self.0, max_palette_size as i32, &mut palette_len);
             ImagePalette(ManuallyDrop::new(Box::from_raw(
-                std::slice::from_raw_parts_mut(image_data as *mut _, palette_len as usize),
+                std::ptr::slice_from_raw_parts_mut(image_data as *mut _, palette_len as usize),
             )))
         }
     }

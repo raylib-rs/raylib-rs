@@ -1,19 +1,19 @@
 /*******************************************************************************************
-*
-*   raylib [core] example - input actions
-*
-*   Example complexity rating: [★★☆☆] 2/4
-*
-*   Example originally created with raylib 5.5, last time updated with raylib 5.6
-*
-*   Example contributed by Jett (@JettMonstersGoBoom) and reviewed by Ramon Santamaria (@raysan5)
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2025 Jett (@JettMonstersGoBoom)
-*
-********************************************************************************************/
+ *
+ *   raylib [core] example - input actions
+ *
+ *   Example complexity rating: [★★☆☆] 2/4
+ *
+ *   Example originally created with raylib 5.5, last time updated with raylib 5.6
+ *
+ *   Example contributed by Jett (@JettMonstersGoBoom) and reviewed by Ramon Santamaria (@raysan5)
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2025 Jett (@JettMonstersGoBoom)
+ *
+ ********************************************************************************************/
 
 // Simple example for decoding input as actions, allowing remapping of input to different keys or gamepad buttons
 // For example instead of using `IsKeyDown(KEY_LEFT)`, you can use `IsActionDown(ACTION_LEFT)`

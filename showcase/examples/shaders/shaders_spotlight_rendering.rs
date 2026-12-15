@@ -1,34 +1,34 @@
 /*******************************************************************************************
-*
-*   raylib [shaders] example - spotlight rendering
-*
-*   Example complexity rating: [★★☆☆] 2/4
-*
-*   Example originally created with raylib 2.5, last time updated with raylib 3.7
-*
-*   Example contributed by Chris Camacho (@chriscamacho) and reviewed by Ramon Santamaria (@raysan5)
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2019-2025 Chris Camacho (@chriscamacho) and Ramon Santamaria (@raysan5)
-*
-********************************************************************************************
-*
-*   The shader makes alpha holes in the forground to give the appearance of a top
-*   down look at a spotlight casting a pool of light...
-*
-*   The right hand side of the screen there is just enough light to see whats
-*   going on without the spot light, great for a stealth type game where you
-*   have to avoid the spotlights
-*
-*   The left hand side of the screen is in pitch dark except for where the spotlights are
-*
-*   Although this example doesn't scale like the letterbox example, you could integrate
-*   the two techniques, but by scaling the actual colour of the render texture rather
-*   than using alpha as a mask
-*
-********************************************************************************************/
+ *
+ *   raylib [shaders] example - spotlight rendering
+ *
+ *   Example complexity rating: [★★☆☆] 2/4
+ *
+ *   Example originally created with raylib 2.5, last time updated with raylib 3.7
+ *
+ *   Example contributed by Chris Camacho (@chriscamacho) and reviewed by Ramon Santamaria (@raysan5)
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2019-2025 Chris Camacho (@chriscamacho) and Ramon Santamaria (@raysan5)
+ *
+ ********************************************************************************************
+ *
+ *   The shader makes alpha holes in the forground to give the appearance of a top
+ *   down look at a spotlight casting a pool of light...
+ *
+ *   The right hand side of the screen there is just enough light to see whats
+ *   going on without the spot light, great for a stealth type game where you
+ *   have to avoid the spotlights
+ *
+ *   The left hand side of the screen is in pitch dark except for where the spotlights are
+ *
+ *   Although this example doesn't scale like the letterbox example, you could integrate
+ *   the two techniques, but by scaling the actual colour of the render texture rather
+ *   than using alpha as a mask
+ *
+ ********************************************************************************************/
 
 use raylib::core::shaders::RaylibShader;
 use raylib::prelude::*;

@@ -1,19 +1,19 @@
 /*******************************************************************************************
-*
-*   raylib [core] example - undo redo
-*
-*   Example complexity rating: [★★★☆] 3/4
-*
-*   Example originally created with raylib 5.5, last time updated with raylib 5.6
-*
-*   Example contributed by Ramon Santamaria (@raysan5)
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2025 Ramon Santamaria (@raysan5)
-*
-********************************************************************************************/
+ *
+ *   raylib [core] example - undo redo
+ *
+ *   Example complexity rating: [★★★☆] 3/4
+ *
+ *   Example originally created with raylib 5.5, last time updated with raylib 5.6
+ *
+ *   Example contributed by Ramon Santamaria (@raysan5)
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2025 Ramon Santamaria (@raysan5)
+ *
+ ********************************************************************************************/
 
 use raylib::prelude::*;
 use raylib_showcase::SourceViewer;
@@ -159,10 +159,6 @@ fn draw_undo_buffer(
     }
 
     // Draw occupied slots: firstUndoIndex --> currentUndoIndex
-    #[expect(
-        clippy::comparison_chain,
-        reason = "C-parity: C uses if/else-if on </>"
-    )]
     if first_undo_index < current_undo_index {
         for i in first_undo_index..current_undo_index {
             d.draw_rectangle(
@@ -405,10 +401,6 @@ fn main() {
         // Draw player visited cells recorded by undo
         // NOTE: Remember we are using a ring buffer approach so,
         // some cells info could start at the end of the array and end at the beginning
-        #[expect(
-            clippy::comparison_chain,
-            reason = "C-parity: C uses if/else-if on </>"
-        )]
         if last_undo_index > first_undo_index {
             for i in first_undo_index..current_undo_index {
                 d.draw_rectangle_rec(

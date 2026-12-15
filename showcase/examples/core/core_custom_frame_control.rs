@@ -1,32 +1,32 @@
 /*******************************************************************************************
-*
-*   raylib [core] example - custom frame control
-*
-*   Example complexity rating: [★★★★] 4/4
-*
-*   NOTE: WARNING: This is an example for advanced users willing to have full control over
-*   the frame processes. By default, EndDrawing() calls the following processes:
-*       1. Draw remaining batch data: rlDrawRenderBatchActive()
-*       2. SwapScreenBuffer()
-*       3. Frame time control: WaitTime()
-*       4. PollInputEvents()
-*
-*   To avoid steps 2, 3 and 4, flag SUPPORT_CUSTOM_FRAME_CONTROL can be enabled in
-*   config.h (it requires recompiling raylib). This way those steps are up to the user
-*
-*   Note that enabling this flag invalidates some functions:
-*       - GetFrameTime()
-*       - SetTargetFPS()
-*       - GetFPS()
-*
-*   Example originally created with raylib 4.0, last time updated with raylib 4.0
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2021-2025 Ramon Santamaria (@raysan5)
-*
-********************************************************************************************/
+ *
+ *   raylib [core] example - custom frame control
+ *
+ *   Example complexity rating: [★★★★] 4/4
+ *
+ *   NOTE: WARNING: This is an example for advanced users willing to have full control over
+ *   the frame processes. By default, EndDrawing() calls the following processes:
+ *       1. Draw remaining batch data: rlDrawRenderBatchActive()
+ *       2. SwapScreenBuffer()
+ *       3. Frame time control: WaitTime()
+ *       4. PollInputEvents()
+ *
+ *   To avoid steps 2, 3 and 4, flag SUPPORT_CUSTOM_FRAME_CONTROL can be enabled in
+ *   config.h (it requires recompiling raylib). This way those steps are up to the user
+ *
+ *   Note that enabling this flag invalidates some functions:
+ *       - GetFrameTime()
+ *       - SetTargetFPS()
+ *       - GetFPS()
+ *
+ *   Example originally created with raylib 4.0, last time updated with raylib 4.0
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2021-2025 Ramon Santamaria (@raysan5)
+ *
+ ********************************************************************************************/
 
 use raylib::prelude::*;
 use raylib_showcase::SourceViewer;

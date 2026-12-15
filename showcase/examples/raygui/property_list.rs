@@ -1,19 +1,19 @@
 /*******************************************************************************************
-*
-*   raygui - custom property list control
-*
-*   DEPENDENCIES:
-*       raylib 6.1-dev      - Windowing/input management and drawing
-*       raygui 5.0-dev      - Immediate-mode GUI controls with custom styling and icons
-*
-*   COMPILATION (Windows - MinGW):
-*       gcc -o $(NAME_PART).exe $(FILE_NAME) -I../../src -lraylib -lopengl32 -lgdi32 -std=c99
-*
-*   LICENSE: zlib/libpng
-*
-*   Copyright (c) 2020-2026 Vlad Adrian (@Demizdor) and Ramon Santamaria (@raysan5)
-*
-**********************************************************************************************/
+ *
+ *   raygui - custom property list control
+ *
+ *   DEPENDENCIES:
+ *       raylib 6.1-dev      - Windowing/input management and drawing
+ *       raygui 5.0-dev      - Immediate-mode GUI controls with custom styling and icons
+ *
+ *   COMPILATION (Windows - MinGW):
+ *       gcc -o $(NAME_PART).exe $(FILE_NAME) -I../../src -lraylib -lopengl32 -lgdi32 -std=c99
+ *
+ *   LICENSE: zlib/libpng
+ *
+ *   Copyright (c) 2020-2026 Vlad Adrian (@Demizdor) and Ramon Santamaria (@raysan5)
+ *
+ **********************************************************************************************/
 
 // SIMPLIFIED: The C original ships an 800+ line `dm_property_list.h` helper that implements a
 // fully-typed property-grid control (sections, vec2/3/4, rect, color, range, ...). The helper

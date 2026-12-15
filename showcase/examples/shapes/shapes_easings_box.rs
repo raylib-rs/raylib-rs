@@ -1,17 +1,17 @@
 /*******************************************************************************************
-*
-*   raylib [shapes] example - easings box
-*
-*   Example complexity rating: [★★☆☆] 2/4
-*
-*   Example originally created with raylib 2.5, last time updated with raylib 2.5
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2014-2025 Ramon Santamaria (@raysan5)
-*
-********************************************************************************************/
+ *
+ *   raylib [shapes] example - easings box
+ *
+ *   Example complexity rating: [★★☆☆] 2/4
+ *
+ *   Example originally created with raylib 2.5, last time updated with raylib 2.5
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2014-2025 Ramon Santamaria (@raysan5)
+ *
+ ********************************************************************************************/
 
 use raylib::ease;
 use raylib::prelude::*;

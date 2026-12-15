@@ -468,7 +468,7 @@ where
 
 impl RaylibHandle {
     /// Set custom trace log
-    #[deprecated = "Decoupled from RaylibHandle. Use [set_trace_log_callback](core::callbacks::set_trace_log_callback) instead."]
+    #[deprecated = "Decoupled from RaylibHandle. Use [set_trace_log_callback](crate::core::callbacks::set_trace_log_callback) instead."]
     pub fn set_trace_log_callback(
         &'_ mut self,
         cb: fn(TraceLogLevel, &str),
@@ -476,7 +476,7 @@ impl RaylibHandle {
         set_trace_log_callback(cb)
     }
     /// Set custom file binary data saver
-    #[deprecated = "Decoupled from RaylibHandle. Use [set_save_file_data_callback](core::callbacks::set_save_file_data_callback) instead."]
+    #[deprecated = "Decoupled from RaylibHandle. Use [set_save_file_data_callback](crate::core::callbacks::set_save_file_data_callback) instead."]
     pub fn set_save_file_data_callback(
         &'_ mut self,
         cb: fn(&str, &[u8]) -> bool,
@@ -486,7 +486,7 @@ impl RaylibHandle {
     /// Set custom file binary data loader
     ///
     /// Whatever you return from your callback will be intentionally leaked as Raylib is relied on to free it.
-    #[deprecated = "Decoupled from RaylibHandle. Use [set_load_file_data_callback](core::callbacks::set_load_file_data_callback) instead."]
+    #[deprecated = "Decoupled from RaylibHandle. Use [set_load_file_data_callback](crate::core::callbacks::set_load_file_data_callback) instead."]
     pub fn set_load_file_data_callback(
         &'_ mut self,
         cb: fn(&str) -> Vec<u8>,
@@ -494,7 +494,7 @@ impl RaylibHandle {
         set_load_file_data_callback(cb)
     }
     /// Set custom file text data saver
-    #[deprecated = "Decoupled from RaylibHandle. Use [set_save_file_text_callback](core::callbacks::set_save_file_text_callback) instead."]
+    #[deprecated = "Decoupled from RaylibHandle. Use [set_save_file_text_callback](crate::core::callbacks::set_save_file_text_callback) instead."]
     pub fn set_save_file_text_callback(
         &'_ mut self,
         cb: fn(&str, &str) -> bool,
@@ -504,7 +504,7 @@ impl RaylibHandle {
     /// Set custom file text data loader
     ///
     /// Whatever you return from your callback will be intentionally leaked as Raylib is relied on to free it.
-    #[deprecated = "Decoupled from RaylibHandle. Use [set_load_file_text_callback](core::callbacks::set_load_file_text_callback) instead."]
+    #[deprecated = "Decoupled from RaylibHandle. Use [set_load_file_text_callback](crate::core::callbacks::set_load_file_text_callback) instead."]
     pub fn set_load_file_text_callback(
         &'_ mut self,
         cb: fn(&str) -> String,

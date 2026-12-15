@@ -1,21 +1,21 @@
 /*******************************************************************************************
-*
-*   raylib [textures] example - blend modes
-*
-*   Example complexity rating: [★☆☆☆] 1/4
-*
-*   NOTE: Images are loaded in CPU memory (RAM); textures are loaded in GPU memory (VRAM)
-*
-*   Example originally created with raylib 3.5, last time updated with raylib 3.5
-*
-*   Example contributed by Karlo Licudine (@accidentalrebel) and reviewed by Ramon Santamaria (@raysan5)
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2020-2025 Karlo Licudine (@accidentalrebel)
-*
-********************************************************************************************/
+ *
+ *   raylib [textures] example - blend modes
+ *
+ *   Example complexity rating: [★☆☆☆] 1/4
+ *
+ *   NOTE: Images are loaded in CPU memory (RAM); textures are loaded in GPU memory (VRAM)
+ *
+ *   Example originally created with raylib 3.5, last time updated with raylib 3.5
+ *
+ *   Example contributed by Karlo Licudine (@accidentalrebel) and reviewed by Ramon Santamaria (@raysan5)
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2020-2025 Karlo Licudine (@accidentalrebel)
+ *
+ ********************************************************************************************/
 
 use raylib::prelude::*;
 use raylib_showcase::SourceViewer;

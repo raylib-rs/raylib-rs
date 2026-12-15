@@ -1,19 +1,19 @@
 /*******************************************************************************************
-*
-*   raylib textures example - magnifying glass
-*
-*   Example complexity rating: [★★★☆] 3/4
-*
-*   Example originally created with raylib 5.6, last time updated with raylib 5.6
-*
-*   Example contributed by Luke Vaughan (@badram) and reviewed by Ramon Santamaria (@raysan5)
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2026 Luke Vaughan (@badram)
-*
-********************************************************************************************/
+ *
+ *   raylib textures example - magnifying glass
+ *
+ *   Example complexity rating: [★★★☆] 3/4
+ *
+ *   Example originally created with raylib 5.6, last time updated with raylib 5.6
+ *
+ *   Example contributed by Luke Vaughan (@badram) and reviewed by Ramon Santamaria (@raysan5)
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2026 Luke Vaughan (@badram)
+ *
+ ********************************************************************************************/
 
 use raylib::prelude::*;
 use raylib_showcase::SourceViewer;

@@ -438,11 +438,11 @@ fn capture_and_exit(rl: &mut RaylibHandle, thread: &RaylibThread, out_path: &std
     raylib::test_harness::normalize_readback(&mut img);
 
     // Fix C: surface directory-creation failures instead of silently swallowing them.
-    if let Some(parent) = out_path.parent() {
-        if let Err(e) = std::fs::create_dir_all(parent) {
-            eprintln!("gen_thumbnails: create_dir_all({parent:?}) failed: {e}");
-            process::exit(2);
-        }
+    if let Some(parent) = out_path.parent()
+        && let Err(e) = std::fs::create_dir_all(parent)
+    {
+        eprintln!("gen_thumbnails: create_dir_all({parent:?}) failed: {e}");
+        process::exit(2);
     }
     let out_str = out_path.to_string_lossy().to_string();
     // export_image returns () — the safe API cannot signal failure at the C

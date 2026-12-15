@@ -1,19 +1,19 @@
 /*******************************************************************************************
-*
-*   raylib [shapes] example - ball physics
-*
-*   Example complexity rating: [★★☆☆] 2/4
-*
-*   Example originally created with raylib 6.0, last time updated with raylib 6.0
-*
-*   Example contributed by David Buzatto (@davidbuzatto) and reviewed by Ramon Santamaria (@raysan5)
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2025 David Buzatto (@davidbuzatto)
-*
-********************************************************************************************/
+ *
+ *   raylib [shapes] example - ball physics
+ *
+ *   Example complexity rating: [★★☆☆] 2/4
+ *
+ *   Example originally created with raylib 6.0, last time updated with raylib 6.0
+ *
+ *   Example contributed by David Buzatto (@davidbuzatto) and reviewed by Ramon Santamaria (@raysan5)
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2025 David Buzatto (@davidbuzatto)
+ *
+ ********************************************************************************************/
 
 use raylib::prelude::*;
 use raylib_showcase::SourceViewer;
@@ -106,11 +106,11 @@ fn main() {
         }
 
         // Releases any ball the was grabbed
-        if rl.is_mouse_button_released(MouseButton::MOUSE_BUTTON_LEFT) {
-            if let Some(idx) = grabbed_ball {
-                balls[idx].grabbed = false;
-                grabbed_ball = None;
-            }
+        if rl.is_mouse_button_released(MouseButton::MOUSE_BUTTON_LEFT)
+            && let Some(idx) = grabbed_ball
+        {
+            balls[idx].grabbed = false;
+            grabbed_ball = None;
         }
 
         // Creates a new ball

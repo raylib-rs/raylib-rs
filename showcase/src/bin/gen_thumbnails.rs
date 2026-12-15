@@ -62,9 +62,9 @@ fn main() {
     let out_thumbs = workspace_root.join("target").join("thumbnails");
     fs::create_dir_all(&out_thumbs).unwrap();
 
-    let meta_path = find_examples_meta(&workspace_root).expect(
-        "examples_meta.json not found; run `cargo build -p raylib-showcase --examples` first",
-    );
+    // showcase/build.rs writes this into our own OUT_DIR; read it directly so we never
+    // depend on Cargo's target-dir layout or pick up a stale copy from another build.
+    let meta_path = PathBuf::from(env!("OUT_DIR")).join("examples_meta.json");
     let metas: Vec<ExampleMeta> =
         serde_json::from_str(&fs::read_to_string(&meta_path).unwrap()).unwrap();
 
@@ -138,26 +138,6 @@ fn main() {
         "gen_thumbnails: {} ok, {} failed/skipped → {:?}",
         ok, bad, manifest_path
     );
-}
-
-fn find_examples_meta(workspace_root: &Path) -> Option<PathBuf> {
-    for profile in &["debug", "release"] {
-        let build_dir = workspace_root.join("target").join(profile).join("build");
-        if !build_dir.exists() {
-            continue;
-        }
-        for entry in fs::read_dir(&build_dir).ok()?.flatten() {
-            let name = entry.file_name().to_string_lossy().to_string();
-            if !name.starts_with("raylib-showcase-") {
-                continue;
-            }
-            let candidate = entry.path().join("out").join("examples_meta.json");
-            if candidate.exists() {
-                return Some(candidate);
-            }
-        }
-    }
-    None
 }
 
 fn run_one(

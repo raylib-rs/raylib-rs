@@ -1,23 +1,23 @@
 /*******************************************************************************************
-*
-*   raylib [models] example - loading iqm
-*
-*   Example complexity rating: [★★☆☆] 2/4
-*
-*   Example originally created with raylib 2.5, last time updated with raylib 3.5
-*
-*   Example contributed by Culacant (@culacant) and reviewed by Ramon Santamaria (@raysan5)
-*
-*   NOTES: To export an IQM model from blender, make sure it is not posed, the vertices need
-*   to be in the same position as they would be in edit mode and the scale of the models is
-*   set to 0; scaling can be set from the export menu
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2019-2025 Culacant (@culacant) and Ramon Santamaria (@raysan5)
-*
-********************************************************************************************/
+ *
+ *   raylib [models] example - loading iqm
+ *
+ *   Example complexity rating: [★★☆☆] 2/4
+ *
+ *   Example originally created with raylib 2.5, last time updated with raylib 3.5
+ *
+ *   Example contributed by Culacant (@culacant) and reviewed by Ramon Santamaria (@raysan5)
+ *
+ *   NOTES: To export an IQM model from blender, make sure it is not posed, the vertices need
+ *   to be in the same position as they would be in edit mode and the scale of the models is
+ *   set to 0; scaling can be set from the export menu
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2019-2025 Culacant (@culacant) and Ramon Santamaria (@raysan5)
+ *
+ ********************************************************************************************/
 
 use raylib::consts::MaterialMapIndex::MATERIAL_MAP_ALBEDO;
 use raylib::prelude::*;

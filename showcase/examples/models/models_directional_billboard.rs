@@ -1,20 +1,20 @@
 /*******************************************************************************************
-*
-*   raylib [models] example - directional billboard
-*
-*   Example complexity rating: [★★☆☆] 2/4
-*
-*   Example originally created with raylib 6.0, last time updated with raylib 6.0
-*
-*   Example contributed by Robin (@RobinsAviary) and reviewed by Ramon Santamaria (@raysan5)
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2025 Robin (@RobinsAviary)
-*   Killbot art by patvanmackelberg https://opengameart.org/content/killbot-8-directional under CC0
-*
-********************************************************************************************/
+ *
+ *   raylib [models] example - directional billboard
+ *
+ *   Example complexity rating: [★★☆☆] 2/4
+ *
+ *   Example originally created with raylib 6.0, last time updated with raylib 6.0
+ *
+ *   Example contributed by Robin (@RobinsAviary) and reviewed by Ramon Santamaria (@raysan5)
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2025 Robin (@RobinsAviary)
+ *   Killbot art by patvanmackelberg https://opengameart.org/content/killbot-8-directional under CC0
+ *
+ ********************************************************************************************/
 
 use raylib::prelude::*;
 use raylib_showcase::SourceViewer;

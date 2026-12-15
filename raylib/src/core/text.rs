@@ -169,7 +169,7 @@ impl RaylibHandle {
 
         unsafe {
             Codepoints(std::mem::ManuallyDrop::new(Box::from_raw(
-                std::slice::from_raw_parts_mut(
+                std::ptr::slice_from_raw_parts_mut(
                     u,
                     len.try_into()
                         .expect("codepoint count should never be negative"),
@@ -623,7 +623,7 @@ mod rslice_tests {
         unsafe { std::ptr::write_bytes(ptr, 0, COUNT) };
         // SAFETY: ptr is unique, non-dangling, raylib-allocated, and valid
         // for COUNT initialized (zeroed) elements.
-        let boxed = unsafe { Box::from_raw(std::slice::from_raw_parts_mut(ptr, COUNT)) };
+        let boxed = unsafe { Box::from_raw(std::ptr::slice_from_raw_parts_mut(ptr, COUNT)) };
         let slice = RSliceGlyphInfo(ManuallyDrop::new(boxed));
         assert_eq!(slice.len(), COUNT);
         drop(slice); // must free via UnloadFontData, not the Rust allocator

@@ -1,15 +1,15 @@
 /*******************************************************************************************
-*
-*   raygui - basic calculator app with custom input box for float values
-*
-*   DEPENDENCIES:
-*       raylib 4.5  - Windowing/input management and drawing.
-*       raygui 3.5  - Immediate-mode GUI controls.
-*
-*   COMPILATION (Windows - MinGW):
-*       gcc -o $(NAME_PART).exe $(FILE_NAME) -I../../src -lraylib -lopengl32 -lgdi32 -std=c99
-*
-**********************************************************************************************/
+ *
+ *   raygui - basic calculator app with custom input box for float values
+ *
+ *   DEPENDENCIES:
+ *       raylib 4.5  - Windowing/input management and drawing.
+ *       raygui 3.5  - Immediate-mode GUI controls.
+ *
+ *   COMPILATION (Windows - MinGW):
+ *       gcc -o $(NAME_PART).exe $(FILE_NAME) -I../../src -lraylib -lopengl32 -lgdi32 -std=c99
+ *
+ **********************************************************************************************/
 
 // SIMPLIFIED: The C original defines a custom `GuiFloatBox` control that reaches into raygui's
 // internal state (`guiState`, `guiLocked`, `guiAlpha`, `guiFloatingPointIndex`, and the private

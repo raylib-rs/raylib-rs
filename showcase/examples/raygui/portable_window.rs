@@ -1,19 +1,19 @@
 /*******************************************************************************************
-*
-*   raygui - portable window
-*
-*   DEPENDENCIES:
-*       raylib 6.1-dev      - Windowing/input management and drawing
-*       raygui 5.0-dev      - Immediate-mode GUI controls with custom styling and icons
-*
-*   COMPILATION (Windows - MinGW):
-*       gcc -o $(NAME_PART).exe $(FILE_NAME) -I../../src -lraylib -lopengl32 -lgdi32 -std=c99
-*
-*   LICENSE: zlib/libpng
-*
-*   Copyright (c) 2016-2026 Ramon Santamaria (@raysan5)
-*
-**********************************************************************************************/
+ *
+ *   raygui - portable window
+ *
+ *   DEPENDENCIES:
+ *       raylib 6.1-dev      - Windowing/input management and drawing
+ *       raygui 5.0-dev      - Immediate-mode GUI controls with custom styling and icons
+ *
+ *   COMPILATION (Windows - MinGW):
+ *       gcc -o $(NAME_PART).exe $(FILE_NAME) -I../../src -lraylib -lopengl32 -lgdi32 -std=c99
+ *
+ *   LICENSE: zlib/libpng
+ *
+ *   Copyright (c) 2016-2026 Ramon Santamaria (@raysan5)
+ *
+ **********************************************************************************************/
 
 use raylib::prelude::*;
 use raylib_showcase::SourceViewer;

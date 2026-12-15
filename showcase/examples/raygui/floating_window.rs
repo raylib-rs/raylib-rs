@@ -1,14 +1,14 @@
 /*******************************************************************************************
-*
-*   raygui - floating window example
-*
-*   DEPENDENCIES:
-*       raylib 6.1-dev      - Windowing/input management and drawing
-*       raygui 5.0-dev      - Immediate-mode GUI controls with custom styling and icons
-*
-*   LICENSE: zlib/libpng
-*
-**********************************************************************************************/
+ *
+ *   raygui - floating window example
+ *
+ *   DEPENDENCIES:
+ *       raylib 6.1-dev      - Windowing/input management and drawing
+ *       raygui 5.0-dev      - Immediate-mode GUI controls with custom styling and icons
+ *
+ *   LICENSE: zlib/libpng
+ *
+ **********************************************************************************************/
 
 use raylib::prelude::*;
 use raylib_showcase::SourceViewer;

@@ -40,7 +40,7 @@ jobs:
       - name: Install macOS build deps
         if: runner.os == 'macOS'
         run: brew install cmake
-      - uses: dtolnay/rust-toolchain@1.88.0
+      - uses: dtolnay/rust-toolchain@1.100.1
       # - uses: mozilla-actions/sccache-action@v0.0.6  # TODO(re-enable): GHA artifact-cache outage 2026-06-02
       - name: Rust cache
         uses: Swatinem/rust-cache@v2
@@ -65,6 +65,12 @@ jobs:
         run: cargo nextest run -p raylib-showcase
 
   wasm-build:
+    env:
+      # rustc newer than 1.88 links wasm32-unknown-emscripten with -fwasm-exceptions,
+      # which emcc's -sASYNCIFY cannot handle (wasm-opt aborts on every example).
+      # Stable std is prebuilt that way, so pin this wasm job to 1.88.0 (the MSRV)
+      # until the showcase moves off ASYNCIFY (e.g. to -sJSPI).
+      RUSTUP_TOOLCHAIN: "1.88.0"
     # Non-blocking: even after the matrix-split + bucketed-cargo speedup, this
     # leg is still the slowest signal on the workflow. Re-enable blocking once
     # sccache is back (GHA artifact-cache outage, see env-block TODOs) and a

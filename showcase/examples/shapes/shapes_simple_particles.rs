@@ -1,19 +1,19 @@
 /*******************************************************************************************
-*
-*   raylib [shapes] example - simple particles
-*
-*   Example complexity rating: [★★☆☆] 2/4
-*
-*   Example originally created with raylib 5.6, last time updated with raylib 5.6
-*
-*   Example contributed by Jordi Santonja (@JordSant)
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2025 Jordi Santonja (@JordSant)
-*
-********************************************************************************************/
+ *
+ *   raylib [shapes] example - simple particles
+ *
+ *   Example complexity rating: [★★☆☆] 2/4
+ *
+ *   Example originally created with raylib 5.6, last time updated with raylib 5.6
+ *
+ *   Example contributed by Jordi Santonja (@JordSant)
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2025 Jordi Santonja (@JordSant)
+ *
+ ********************************************************************************************/
 
 use raylib::prelude::*;
 use raylib_showcase::SourceViewer;

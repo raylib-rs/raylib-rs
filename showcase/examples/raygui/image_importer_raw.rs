@@ -1,19 +1,19 @@
 /*******************************************************************************************
-*
-*   raygui - image raw importer
-*
-*   DEPENDENCIES:
-*       raylib 6.1-dev      - Windowing/input management and drawing
-*       raygui 5.0-dev      - Immediate-mode GUI controls with custom styling and icons
-*
-*   COMPILATION (Windows - MinGW):
-*       gcc -o $(NAME_PART).exe $(FILE_NAME) -I../../src -lraylib -lopengl32 -lgdi32 -std=c99
-*
-*   LICENSE: zlib/libpng
-*
-*   Copyright (c) 2015-2026 Ramon Santamaria (@raysan5)
-*
-**********************************************************************************************/
+ *
+ *   raygui - image raw importer
+ *
+ *   DEPENDENCIES:
+ *       raylib 6.1-dev      - Windowing/input management and drawing
+ *       raygui 5.0-dev      - Immediate-mode GUI controls with custom styling and icons
+ *
+ *   COMPILATION (Windows - MinGW):
+ *       gcc -o $(NAME_PART).exe $(FILE_NAME) -I../../src -lraylib -lopengl32 -lgdi32 -std=c99
+ *
+ *   LICENSE: zlib/libpng
+ *
+ *   Copyright (c) 2015-2026 Ramon Santamaria (@raysan5)
+ *
+ **********************************************************************************************/
 
 use raylib::prelude::*;
 use raylib_showcase::SourceViewer;
@@ -89,34 +89,33 @@ fn main() {
             let dropped_files = rl.load_dropped_files();
 
             // Check file extensions for drag-and-drop
-            if dropped_files.count() == 1 {
-                if let Some(path) = dropped_files.paths().first() {
-                    if Path::new(path).extension().and_then(|s| s.to_str()) == Some("raw") {
-                        if let Ok(meta) = std::fs::metadata(path) {
-                            data_size = meta.len() as i32;
-                        }
-
-                        // NOTE: Returned string is just a pointer to droppedFiles[0],
-                        // we need to make a copy of that data somewhere else: fileName
-                        file_name_path = path.to_string();
-                        file_name = Path::new(path)
-                            .file_name()
-                            .and_then(|s| s.to_str())
-                            .unwrap_or("")
-                            .to_string();
-
-                        // Try to guess possible raw values
-                        // Let's assume image is square, RGBA, 8 bit per channel
-                        width_value = ((data_size as f64 / 4.0).sqrt()).round() as i32;
-                        height_value = width_value;
-                        header_size_value = data_size - width_value * height_value * 4;
-                        if header_size_value < 0 {
-                            header_size_value = 0;
-                        }
-
-                        import_window_active = true;
-                    }
+            if dropped_files.count() == 1
+                && let Some(path) = dropped_files.paths().first()
+                && Path::new(path).extension().and_then(|s| s.to_str()) == Some("raw")
+            {
+                if let Ok(meta) = std::fs::metadata(path) {
+                    data_size = meta.len() as i32;
                 }
+
+                // NOTE: Returned string is just a pointer to droppedFiles[0],
+                // we need to make a copy of that data somewhere else: fileName
+                file_name_path = path.to_string();
+                file_name = Path::new(path)
+                    .file_name()
+                    .and_then(|s| s.to_str())
+                    .unwrap_or("")
+                    .to_string();
+
+                // Try to guess possible raw values
+                // Let's assume image is square, RGBA, 8 bit per channel
+                width_value = ((data_size as f64 / 4.0).sqrt()).round() as i32;
+                height_value = width_value;
+                header_size_value = data_size - width_value * height_value * 4;
+                if header_size_value < 0 {
+                    header_size_value = 0;
+                }
+
+                import_window_active = true;
             }
             // dropped_files unloaded on Drop.
         }
@@ -178,28 +177,28 @@ fn main() {
                     format = pixel_format_active;
                 }
 
-                if format != -1 {
-                    if let Ok(image) = Image::load_image_raw(
+                if format != -1
+                    && let Ok(image) = Image::load_image_raw(
                         &file_name_path,
                         width_value,
                         height_value,
                         format,
                         header_size_value,
-                    ) {
-                        if let Ok(tex) = rl.load_texture_from_image(&thread, &image) {
-                            texture = Some(tex);
-                        }
-                        // image is dropped here (UnloadImage).
+                    )
+                {
+                    if let Ok(tex) = rl.load_texture_from_image(&thread, &image) {
+                        texture = Some(tex);
+                    }
+                    // image is dropped here (UnloadImage).
 
-                        import_window_active = false;
-                        btn_load_pressed = false;
+                    import_window_active = false;
+                    btn_load_pressed = false;
 
-                        if let Some(tex) = texture.as_ref() {
-                            if tex.id != 0 {
-                                image_loaded = true;
-                                image_scale = (screen_height - 100) as f32 / tex.height as f32;
-                            }
-                        }
+                    if let Some(tex) = texture.as_ref()
+                        && tex.id != 0
+                    {
+                        image_loaded = true;
+                        image_scale = (screen_height - 100) as f32 / tex.height as f32;
                     }
                 }
             }

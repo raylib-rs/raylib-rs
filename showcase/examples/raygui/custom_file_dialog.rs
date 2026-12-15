@@ -1,19 +1,19 @@
 /*******************************************************************************************
-*
-*   raygui - custom file dialog to load image
-*
-*   DEPENDENCIES:
-*       raylib 6.1-dev      - Windowing/input management and drawing
-*       raygui 5.0-dev      - Immediate-mode GUI controls with custom styling and icons
-*
-*   COMPILATION (Windows - MinGW):
-*       gcc -o $(NAME_PART).exe $(FILE_NAME) -I../../src -lraylib -lopengl32 -lgdi32 -std=c99
-*
-*   LICENSE: zlib/libpng
-*
-*   Copyright (c) 2016-2026 Ramon Santamaria (@raysan5)
-*
-**********************************************************************************************/
+ *
+ *   raygui - custom file dialog to load image
+ *
+ *   DEPENDENCIES:
+ *       raylib 6.1-dev      - Windowing/input management and drawing
+ *       raygui 5.0-dev      - Immediate-mode GUI controls with custom styling and icons
+ *
+ *   COMPILATION (Windows - MinGW):
+ *       gcc -o $(NAME_PART).exe $(FILE_NAME) -I../../src -lraylib -lopengl32 -lgdi32 -std=c99
+ *
+ *   LICENSE: zlib/libpng
+ *
+ *   Copyright (c) 2016-2026 Ramon Santamaria (@raysan5)
+ *
+ **********************************************************************************************/
 
 // SIMPLIFIED: The C original ships a 600+ line `gui_window_file_dialog.h` helper that implements
 // a directory-browsing modal with sort, type-filter, and a path edit box. Most of that helper
@@ -64,13 +64,12 @@ fn main() {
         // Drag-and-drop is the modern equivalent of the C source's file dialog: drop a .png on the window.
         if rl.is_file_dropped() {
             let dropped_files = rl.load_dropped_files();
-            if let Some(p) = dropped_files.paths().first() {
-                if Path::new(p).extension().and_then(|s| s.to_str()) == Some("png") {
-                    if let Ok(tex) = rl.load_texture(&thread, p) {
-                        texture = Some(tex);
-                        file_name_to_load = p.to_string();
-                    }
-                }
+            if let Some(p) = dropped_files.paths().first()
+                && Path::new(p).extension().and_then(|s| s.to_str()) == Some("png")
+                && let Ok(tex) = rl.load_texture(&thread, p)
+            {
+                texture = Some(tex);
+                file_name_to_load = p.to_string();
             }
         }
         viewer.update(&mut rl, &thread);

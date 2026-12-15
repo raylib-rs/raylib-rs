@@ -1,19 +1,19 @@
 /*******************************************************************************************
-*
-*   raylib [audio] example - mixed processor
-*
-*   Example complexity rating: [★★★★] 4/4
-*
-*   Example originally created with raylib 4.2, last time updated with raylib 4.2
-*
-*   Example contributed by hkc (@hatkidchan) and reviewed by Ramon Santamaria (@raysan5)
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2023-2025 hkc (@hatkidchan)
-*
-********************************************************************************************/
+ *
+ *   raylib [audio] example - mixed processor
+ *
+ *   Example complexity rating: [★★★★] 4/4
+ *
+ *   Example originally created with raylib 4.2, last time updated with raylib 4.2
+ *
+ *   Example contributed by hkc (@hatkidchan) and reviewed by Ramon Santamaria (@raysan5)
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2023-2025 hkc (@hatkidchan)
+ *
+ ********************************************************************************************/
 
 use raylib::core::callbacks::attach_audio_mixed_processor;
 use raylib::prelude::*;

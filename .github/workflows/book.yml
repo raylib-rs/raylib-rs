@@ -32,11 +32,10 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Install Linux build deps (cached)
-        uses: awalsh128/cache-apt-pkgs-action@v1
-        with:
-          packages: cmake libasound2-dev libudev-dev libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libgl1-mesa-dev
-          version: 6.0-book-v1
+      # Plain apt-get, like the other workflows: cache-apt-pkgs-action restored an
+      # empty cache on the newer runner image, leaving the X11 headers missing.
+      - name: Install Linux build deps
+        run: sudo apt-get update && sudo apt-get install --no-install-recommends -y cmake libasound2-dev libudev-dev libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libgl1-mesa-dev
 
       - uses: dtolnay/rust-toolchain@stable
 
@@ -52,11 +51,17 @@ jobs:
         with:
           mdbook-version: '0.5.3'   # pinned after first green run (was 'latest')
 
+      # Newer Cargo puts each crate's library (rlib, or .so for proc-macros) in its own
+      # build-dir folder, not in target/debug/deps, so ask Cargo where it wrote them.
       - name: Build raylib (debug; needed by mdbook test for doctest linking)
-        run: cargo build -p raylib --features full
+        run: |
+          cargo build -p raylib --features full --message-format=json \
+            | jq -r 'select(.reason == "compiler-artifact") | .filenames[]' \
+            | xargs -n1 dirname | sort -u | paste -sd, - > "$RUNNER_TEMP/book-libs"
+          cat "$RUNNER_TEMP/book-libs"
 
       - name: Build the book
         run: mdbook build book
 
       - name: Run book doctests
-        run: mdbook test book -L target/debug/deps
+        run: mdbook test book -L "$(cat "$RUNNER_TEMP/book-libs")"

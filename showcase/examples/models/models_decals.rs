@@ -1,20 +1,20 @@
 /*******************************************************************************************
-*
-*   raylib [models] example - decals
-*
-*   Example complexity rating: [★★★★] 4/4
-*
-*   Example originally created with raylib 6.0, last time updated with raylib 6.0
-*
-*   Example contributed by JP Mortiboys (@themushroompirates) and reviewed by Ramon Santamaria (@raysan5)
-*   Based on previous work by @mrdoob
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2025 JP Mortiboys (@themushroompirates) and Ramon Santamaria (@raysan5)
-*
-********************************************************************************************/
+ *
+ *   raylib [models] example - decals
+ *
+ *   Example complexity rating: [★★★★] 4/4
+ *
+ *   Example originally created with raylib 6.0, last time updated with raylib 6.0
+ *
+ *   Example contributed by JP Mortiboys (@themushroompirates) and reviewed by Ramon Santamaria (@raysan5)
+ *   Based on previous work by @mrdoob
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2025 JP Mortiboys (@themushroompirates) and Ramon Santamaria (@raysan5)
+ *
+ ********************************************************************************************/
 
 use raylib::consts::MaterialMapIndex::MATERIAL_MAP_ALBEDO;
 use raylib::ffi;
@@ -320,10 +320,6 @@ fn gen_mesh_decal(
     // Allocate room for UVs
     if !the_mesh.vertices.is_empty() {
         let mut uvs = vec![Vector2::ZERO; the_mesh.vertices.len()];
-        #[expect(
-            clippy::needless_range_loop,
-            reason = "C-parity: mirrors the C for (i = 0; i < n; i++) indexed loop"
-        )]
         for i in 0..the_mesh.vertices.len() {
             // Calculate the UVs based on the projected coords
             // They are clipped to (-decalSize .. decalSize) and we want them (0..1)

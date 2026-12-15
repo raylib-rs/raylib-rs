@@ -1,22 +1,22 @@
 /*******************************************************************************************
-*
-*   raylib [audio] example - spectrum visualizer
-*
-*   Example complexity rating: [★★★☆] 3/4
-*
-*   Example originally created with raylib 6.0, last time updated with raylib 6.0
-*
-*   Inspired by Inigo Quilez's https://www.shadertoy.com/
-*   Resources/specification: https://gist.github.com/soulthreads/2efe50da4be1fb5f7ab60ff14ca434b8
-*
-*   Example created by created by IANN (@meisei4) reviewed by Ramon Santamaria (@raysan5)
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2025 IANN (@meisei4)
-*
-********************************************************************************************/
+ *
+ *   raylib [audio] example - spectrum visualizer
+ *
+ *   Example complexity rating: [★★★☆] 3/4
+ *
+ *   Example originally created with raylib 6.0, last time updated with raylib 6.0
+ *
+ *   Inspired by Inigo Quilez's https://www.shadertoy.com/
+ *   Resources/specification: https://gist.github.com/soulthreads/2efe50da4be1fb5f7ab60ff14ca434b8
+ *
+ *   Example created by created by IANN (@meisei4) reviewed by Ramon Santamaria (@raysan5)
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2025 IANN (@meisei4)
+ *
+ ********************************************************************************************/
 
 use raylib::prelude::*;
 use raylib_showcase::SourceViewer;
@@ -125,10 +125,6 @@ fn cooley_tukey_fft_slow(spectrum: &mut [FFTComplex], n: usize) {
 }
 
 fn capture_frame(fft_data: &mut FFTData, audio_samples: &[f32], now: f64) {
-    #[expect(
-        clippy::needless_range_loop,
-        reason = "C-parity: mirrors the C for (i = 0; i < n; i++) indexed loop"
-    )]
     for i in 0..FFT_WINDOW_SIZE {
         let x = (2.0 * PI * i as f32) / (FFT_WINDOW_SIZE as f32 - 1.0);
         let blackman_weight = 0.42 - 0.5 * x.cos() + 0.08 * (2.0 * x).cos(); // https://en.wikipedia.org/wiki/Window_function#Blackman_window
@@ -143,10 +139,6 @@ fn capture_frame(fft_data: &mut FFTData, audio_samples: &[f32], now: f64) {
 
     let mut smoothed_spectrum = [0.0f32; BUFFER_SIZE];
 
-    #[expect(
-        clippy::needless_range_loop,
-        reason = "C-parity: mirrors the C for (i = 0; i < n; i++) indexed loop"
-    )]
     for bin in 0..BUFFER_SIZE {
         let re = fft_data.work_buffer[bin].real;
         let im = fft_data.work_buffer[bin].imaginary;

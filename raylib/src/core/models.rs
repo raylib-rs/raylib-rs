@@ -1707,7 +1707,7 @@ fn slice_to_rl_ptr<'a, T: Copy + 'a, U: 'a>(
             // ok:  {AAAA|BBBB} -> {AA}{AA}{BB}{BB}
             // bad: {AAAA|BBBB} -> {AAA|ABB}{BB?|???}
             assert!(
-                (std::mem::align_of::<T>() % std::mem::align_of::<U>()) == 0,
+                std::mem::align_of::<T>().is_multiple_of(std::mem::align_of::<U>()),
                 "should not cast to a type whose alignment does not evenly divide the source alignment",
             );
             DataBuf::<[T]>::alloc_from_copy(data)?

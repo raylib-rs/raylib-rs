@@ -1,19 +1,19 @@
 /*******************************************************************************************
-*
-*   raylib [shapes] example - dashed line
-*
-*   Example complexity rating: [★☆☆☆] 1/4
-*
-*   Example originally created with raylib 5.5, last time updated with raylib 5.5
-*
-*   Example contributed by Luís Almeida (@luis605)
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2025 Luís Almeida (@luis605)
-*
-********************************************************************************************/
+ *
+ *   raylib [shapes] example - dashed line
+ *
+ *   Example complexity rating: [★☆☆☆] 1/4
+ *
+ *   Example originally created with raylib 5.5, last time updated with raylib 5.5
+ *
+ *   Example contributed by Luís Almeida (@luis605)
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2025 Luís Almeida (@luis605)
+ *
+ ********************************************************************************************/
 
 use raylib::prelude::*;
 use raylib_showcase::SourceViewer;
