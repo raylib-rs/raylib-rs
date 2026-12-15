@@ -9,7 +9,7 @@
 
 # raylib-rs
 
-raylib-rs is a safe, idiomatic Rust binding for [raylib](http://www.raylib.com/) **6.0**.
+raylib-rs is a safe, idiomatic Rust binding for [raylib](http://www.raylib.com/) **6.2**.
 
 - **MSRV:** Rust **1.88** (edition 2024; set by `rust-version` in each crate manifest and checked in CI). Development uses the newer toolchain pinned in `rust-toolchain.toml`.
 - **Repository:** <https://github.com/raylib-rs/raylib-rs>
@@ -108,13 +108,13 @@ See [`book/src/getting-started/quickstart.md`](./book/src/getting-started/quicks
 
 # Features
 
-Default features mirror raylib 6.0's defaults. `default-features = false` is supported (but be aware that several `SUPPORT_*` flags are effectively mandatory — disabling them will break parts of raylib that assume they're on).
+Default features mirror raylib 6.2's defaults. `default-features = false` is supported (but be aware that several `SUPPORT_*` flags are effectively mandatory — disabling them will break parts of raylib that assume they're on).
 
 Headline features:
 
 | Feature              | Effect |
 | -------------------- | ------ |
-| `default`            | Standard desktop build (OpenGL 3.3, full `SUPPORT_*` set from raylib 6.0 `config.h`). |
+| `default`            | Standard desktop build (OpenGL 3.3, full `SUPPORT_*` set from raylib 6.2 `config.h`). |
 | `full`               | Curated maximum-capability alias for CI / "everything-on" users. Includes default + ecosystem adapters + raygui + every `SUPPORT_*` capability flag. **Excludes** mutually-exclusive back-ends and escape hatches. **Use this instead of `--all-features`** (which is invalid for `raylib-sys`). |
 | `raygui`             | Enable the raygui immediate-mode GUI module. |
 | `software_renderer`  | Use the rlsw Memory platform (`PLATFORM=Memory`). Mutually exclusive with `opengl_*`. Enables the `test_harness` headless render-test module. |

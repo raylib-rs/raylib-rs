@@ -1,6 +1,6 @@
 # Introduction
 
-raylib-rs is a safe, idiomatic Rust binding to raylib 6.0 — the simple and easy-to-use game programming library. It lets you write 2D/3D games, simulations, and visualizations in Rust with the same low-ceremony feel as the original C library, without requiring `unsafe` in user code.
+raylib-rs is a safe, idiomatic Rust binding to raylib 6.2 — the simple and easy-to-use game programming library. It lets you write 2D/3D games, simulations, and visualizations in Rust with the same low-ceremony feel as the original C library, without requiring `unsafe` in user code.
 
 ## Who this is for
 
@@ -8,7 +8,7 @@ This book is for Rust developers who want to build interactive graphical applica
 
 ## What's in scope
 
-raylib-rs 6.0 covers the full raylib 6.0 surface:
+raylib-rs 6.0 covers the full raylib 6.2 surface:
 
 - **Window management and drawing** — 2D and 3D rendering, shapes, textures, render targets.
 - **Input** — keyboard, mouse, gamepad, touch.

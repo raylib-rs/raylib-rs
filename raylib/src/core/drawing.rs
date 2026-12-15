@@ -1264,6 +1264,33 @@ pub trait RaylibDraw {
         }
     }
 
+    /// Draws a circle sector outline with the given line thickness.
+    #[allow(clippy::too_many_arguments)]
+    #[inline]
+    fn draw_circle_sector_lines_ex(
+        &mut self,
+        center: impl Into<Vector2>,
+        radius: f32,
+        start_angle: f32,
+        end_angle: f32,
+        segments: i32,
+        thick: f32,
+        color: impl Into<ffi::Color>,
+    ) {
+        // SAFETY: by-value POD args; drawing needs the active draw handle that `&mut self` proves.
+        unsafe {
+            ffi::DrawCircleSectorLinesEx(
+                center.into(),
+                radius,
+                start_angle,
+                end_angle,
+                segments,
+                thick,
+                color.into(),
+            );
+        }
+    }
+
     /// Draws a gradient-filled circle.
     #[inline]
     fn draw_circle_gradient(
@@ -1327,6 +1354,21 @@ pub trait RaylibDraw {
         }
     }
 
+    /// Draws a circle outline with the given line thickness.
+    #[inline]
+    fn draw_circle_lines_ex(
+        &mut self,
+        center: impl Into<Vector2>,
+        radius: f32,
+        thick: f32,
+        color: impl Into<ffi::Color>,
+    ) {
+        // SAFETY: by-value POD args; drawing needs the active draw handle that `&mut self` proves.
+        unsafe {
+            ffi::DrawCircleLinesEx(center.into(), radius, thick, color.into());
+        }
+    }
+
     /// Draws ellipse.
     #[inline]
     fn draw_ellipse(
@@ -1368,6 +1410,22 @@ pub trait RaylibDraw {
     ) {
         unsafe {
             ffi::DrawEllipseLines(center_x, center_y, radius_h, radius_v, color.into());
+        }
+    }
+
+    /// Draws an ellipse outline with the given line thickness.
+    #[inline]
+    fn draw_ellipse_lines_ex(
+        &mut self,
+        center: impl Into<Vector2>,
+        radius_h: f32,
+        radius_v: f32,
+        thick: f32,
+        color: impl Into<ffi::Color>,
+    ) {
+        // SAFETY: by-value POD args; drawing needs the active draw handle that `&mut self` proves.
+        unsafe {
+            ffi::DrawEllipseLinesEx(center.into(), radius_h, radius_v, thick, color.into());
         }
     }
 
@@ -1432,6 +1490,35 @@ pub trait RaylibDraw {
                 start_angle,
                 end_angle,
                 segments,
+                color.into(),
+            );
+        }
+    }
+
+    /// Draws a ring outline with the given line thickness.
+    #[allow(clippy::too_many_arguments)]
+    #[inline]
+    fn draw_ring_lines_ex(
+        &mut self,
+        center: impl Into<Vector2>,
+        inner_radius: f32,
+        outer_radius: f32,
+        start_angle: f32,
+        end_angle: f32,
+        segments: i32,
+        thick: f32,
+        color: impl Into<ffi::Color>,
+    ) {
+        // SAFETY: by-value POD args; drawing needs the active draw handle that `&mut self` proves.
+        unsafe {
+            ffi::DrawRingLinesEx(
+                center.into(),
+                inner_radius,
+                outer_radius,
+                start_angle,
+                end_angle,
+                segments,
+                thick,
                 color.into(),
             );
         }
@@ -1646,6 +1733,48 @@ pub trait RaylibDraw {
     ) {
         unsafe {
             ffi::DrawTriangleLines(v1.into(), v2.into(), v3.into(), color.into());
+        }
+    }
+
+    /// Draws a triangle outline with the given line thickness.
+    #[inline]
+    fn draw_triangle_lines_ex(
+        &mut self,
+        v1: impl Into<Vector2>,
+        v2: impl Into<Vector2>,
+        v3: impl Into<Vector2>,
+        thick: f32,
+        color: impl Into<ffi::Color>,
+    ) {
+        // SAFETY: by-value POD args; drawing needs the active draw handle that `&mut self` proves.
+        unsafe {
+            ffi::DrawTriangleLinesEx(v1.into(), v2.into(), v3.into(), thick, color.into());
+        }
+    }
+
+    /// Draws a triangle with one color per vertex, interpolated across the face.
+    ///
+    /// Give the vertices in counter-clockwise order.
+    #[inline]
+    fn draw_triangle_gradient(
+        &mut self,
+        v1: impl Into<Vector2>,
+        v2: impl Into<Vector2>,
+        v3: impl Into<Vector2>,
+        c1: impl Into<ffi::Color>,
+        c2: impl Into<ffi::Color>,
+        c3: impl Into<ffi::Color>,
+    ) {
+        // SAFETY: by-value POD args; drawing needs the active draw handle that `&mut self` proves.
+        unsafe {
+            ffi::DrawTriangleGradient(
+                v1.into(),
+                v2.into(),
+                v3.into(),
+                c1.into(),
+                c2.into(),
+                c3.into(),
+            );
         }
     }
 
@@ -2201,6 +2330,24 @@ pub trait RaylibDraw {
     /// Get (evaluate) spline point: Quadratic Bezier
     #[inline]
     #[must_use]
+    fn get_spline_point_bezier_quadratic(
+        &mut self,
+        p1: impl Into<Vector2>,
+        c2: impl Into<Vector2>,
+        p3: impl Into<Vector2>,
+        t: f32,
+    ) -> Vector2 {
+        // SAFETY: pure math over by-value POD args.
+        unsafe { ffi::GetSplinePointBezierQuadratic(p1.into(), c2.into(), p3.into(), t) }
+    }
+
+    /// Get (evaluate) spline point: Quadratic Bezier
+    #[deprecated(
+        since = "6.2.0",
+        note = "raylib 6.2 renamed this; use `get_spline_point_bezier_quadratic`"
+    )]
+    #[inline]
+    #[must_use]
     fn get_spline_point_bezier_quad(
         &mut self,
         p1: impl Into<Vector2>,
@@ -2208,7 +2355,7 @@ pub trait RaylibDraw {
         p3: impl Into<Vector2>,
         t: f32,
     ) -> Vector2 {
-        unsafe { ffi::GetSplinePointBezierQuad(p1.into(), c2.into(), p3.into(), t) }
+        self.get_spline_point_bezier_quadratic(p1, c2, p3, t)
     }
 
     /// Get (evaluate) spline point: Cubic Bezier
@@ -2563,12 +2710,13 @@ pub trait RaylibDraw3D {
         color: impl Into<ffi::Color>,
     ) {
         unsafe {
+            // raylib 6.2 swapped the C order to (rings, slices); this API keeps (slices, rings).
             ffi::DrawCapsule(
                 start_pos.into(),
                 end_pos.into(),
                 radius,
-                slices,
                 rings,
+                slices,
                 color.into(),
             )
         }
@@ -2586,12 +2734,13 @@ pub trait RaylibDraw3D {
         color: impl Into<ffi::Color>,
     ) {
         unsafe {
+            // raylib 6.2 swapped the C order to (rings, slices); this API keeps (slices, rings).
             ffi::DrawCapsuleWires(
                 start_pos.into(),
                 end_pos.into(),
                 radius,
-                slices,
                 rings,
+                slices,
                 color.into(),
             )
         }

@@ -1,5 +1,36 @@
 # raylib-rs Changelog
 
+## Unreleased
+
+Upgrade from raylib 6.0 to **raylib 6.2**. The MSRV stays at **1.88**.
+
+### Breaking
+
+- `Image::draw_rectangle_lines` now matches raylib 6.2: it takes `(pos_x, pos_y, width, height, color)` and draws a 1-pixel outline. The old `(rec, thickness, color)` form is now `Image::draw_rectangle_lines_ex`.
+- `Image::color_contrast` takes an `i32` (-100 to 100), because raylib 6.2 changed `ImageColorContrast` to take an `int`.
+- `SUPPORT_GPU_SKINNING` is now a default feature, because raylib 6.2 turns it on in `config.h`.
+- The custom save-file-data callback gets a read-only buffer, because raylib 6.2 made `SaveFileDataCallback` take `const void *`. The Rust callback type `fn(&str, &[u8]) -> bool` does not change.
+
+### Deprecated
+
+- `Image::draw` → use `Image::draw_image_pro` with a zero origin and zero rotation. raylib 6.2 removed `ImageDraw`.
+- `Image::draw_triangle_ex` → use `Image::draw_triangle_gradient`.
+- `RaylibDraw::get_spline_point_bezier_quad` → use `get_spline_point_bezier_quadratic`.
+
+### Added
+
+- 2D drawing with a line thickness: `draw_circle_lines_ex`, `draw_circle_sector_lines_ex`, `draw_ellipse_lines_ex`, `draw_ring_lines_ex`, `draw_triangle_lines_ex`. Also `draw_triangle_gradient`.
+- Image drawing: `draw_image`, `draw_image_ex`, `draw_image_rec`, `draw_image_pro`, `draw_circle_gradient`, `draw_line_strip`, `draw_rectangle_lines_ex`, `draw_rectangle_pro`, `draw_rectangle_gradient_ex`, `draw_text_pro`.
+- `RaylibHandle::load_render_texture_ex` (render texture with a chosen pixel format) and `is_file_hidden`.
+- `SUPPORT_FILEFORMAT_PEP` feature (off by default, in `full`).
+- Showcase ports of the 10 examples new in raylib 6.2.
+
+### Changed
+
+- `draw_capsule` / `draw_capsule_wires` keep their `(slices, rings)` argument order. raylib 6.2 swapped the C order to `(rings, slices)`, and the wrappers swap the arguments for you, so existing calls draw the same capsule.
+- Software renderer on MSVC: the build passes `/Zc:preprocessor`, because raylib 6.2's `rlsw.h` needs a standard-conforming preprocessor.
+- `IsPathAbsolute` and `IsPathDirectory` are not wrapped. Use `Path::is_absolute` and `Path::is_dir`.
+
 ## 6.0.0 — 2026-06-09
 
 Upgrade from raylib 5.x to **raylib 6.0**. MSRV is **1.88** (edition 2024).

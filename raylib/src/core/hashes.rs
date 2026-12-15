@@ -74,7 +74,7 @@ pub fn compute_crc32(data: &[u8]) -> u32 {
     // SAFETY: ComputeCRC32 takes `unsigned char *` but only reads from
     // `data` (the cast `*const u8 → *mut u8` is sound — no write side).
     // Returns the u32 directly; no static-buffer concerns.
-    unsafe { ffi::ComputeCRC32(data.as_ptr() as *mut _, data.len() as i32) }
+    unsafe { ffi::ComputeCRC32(data.as_ptr(), data.len() as i32) }
 }
 
 /// Compute the MD5 hash of `data`. Returns the 16-byte digest in the
@@ -116,7 +116,7 @@ pub fn compute_md5(_thread: &RaylibThread, data: &[u8]) -> [u8; 16] {
     // to `static unsigned int hash[4]` (rcore.c:3213). We hold
     // `&RaylibThread` so concurrent overwrites from other threads are
     // impossible; we copy out into an owned array before this fn returns.
-    let ptr = unsafe { ffi::ComputeMD5(data.as_ptr() as *mut _, data.len() as i32) };
+    let ptr = unsafe { ffi::ComputeMD5(data.as_ptr(), data.len() as i32) };
     // SAFETY: ptr is the static-hash pointer just returned; valid for the
     // immediate read. be = false → MD5 is little-endian per RFC 1321.
     unsafe { read_static_hash::<4, 16>(ptr, false) }
@@ -147,7 +147,7 @@ pub fn compute_sha1(_thread: &RaylibThread, data: &[u8]) -> [u8; 20] {
     // at rcore.c:3327; no write side). Returns a pointer to `static
     // unsigned int hash[5]` (rcore.c:3331). Thread witness prevents
     // concurrent overwrites; we copy out immediately.
-    let ptr = unsafe { ffi::ComputeSHA1(data.as_ptr() as *mut _, data.len() as i32) };
+    let ptr = unsafe { ffi::ComputeSHA1(data.as_ptr(), data.len() as i32) };
     // SAFETY: ptr is the static-hash pointer just returned. be = true →
     // SHA-1 uses big-endian word storage per FIPS 180-1.
     unsafe { read_static_hash::<5, 20>(ptr, true) }
@@ -178,7 +178,7 @@ pub fn compute_sha256(_thread: &RaylibThread, data: &[u8]) -> [u8; 32] {
     // (verified at rcore.c:3437; no write side). Returns a pointer to
     // `static unsigned int hash[8]` (rcore.c:3462). Thread witness
     // prevents concurrent overwrites; we copy out immediately.
-    let ptr = unsafe { ffi::ComputeSHA256(data.as_ptr() as *mut _, data.len() as i32) };
+    let ptr = unsafe { ffi::ComputeSHA256(data.as_ptr(), data.len() as i32) };
     // SAFETY: ptr is the static-hash pointer just returned. be = true →
     // SHA-256 uses big-endian word storage per FIPS 180-2.
     unsafe { read_static_hash::<8, 32>(ptr, true) }
