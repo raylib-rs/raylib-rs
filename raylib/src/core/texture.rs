@@ -581,6 +581,10 @@ impl Image {
     }
 
     /// Draws a source image within a destination image.
+    #[deprecated(
+        since = "6.2.0",
+        note = "raylib 6.2 removed ImageDraw; use `draw_image_pro` (zero origin and rotation)"
+    )]
     #[inline]
     pub fn draw(
         &mut self,
@@ -589,8 +593,83 @@ impl Image {
         dst_rec: Rectangle,
         tint: impl Into<ffi::Color>,
     ) {
+        self.draw_image_pro(src, src_rec, dst_rec, Vector2::ZERO, 0.0, tint);
+    }
+
+    /// Draws `src` into this image with its top-left corner at (`pos_x`, `pos_y`).
+    #[inline]
+    pub fn draw_image(&mut self, src: &Image, pos_x: i32, pos_y: i32, tint: impl Into<ffi::Color>) {
+        // SAFETY: `self.0` is a valid, owned image; the remaining args are by-value POD.
+        unsafe { ffi::ImageDrawImage(&mut self.0, src.0, pos_x, pos_y, tint.into()) }
+    }
+
+    /// Draws `src` into this image at `position`, rotated (degrees) and scaled.
+    #[inline]
+    pub fn draw_image_ex(
+        &mut self,
+        src: &Image,
+        position: impl Into<Vector2>,
+        rotation: f32,
+        scale: f32,
+        tint: impl Into<ffi::Color>,
+    ) {
+        // SAFETY: `self.0` is a valid, owned image; the remaining args are by-value POD.
         unsafe {
-            ffi::ImageDraw(&mut self.0, src.0, src_rec, dst_rec, tint.into());
+            ffi::ImageDrawImageEx(
+                &mut self.0,
+                src.0,
+                position.into(),
+                rotation,
+                scale,
+                tint.into(),
+            )
+        }
+    }
+
+    /// Draws the `src_rec` part of `src` into this image at `position`.
+    #[inline]
+    pub fn draw_image_rec(
+        &mut self,
+        src: &Image,
+        src_rec: impl Into<Rectangle>,
+        position: impl Into<Vector2>,
+        tint: impl Into<ffi::Color>,
+    ) {
+        // SAFETY: `self.0` is a valid, owned image; the remaining args are by-value POD.
+        unsafe {
+            ffi::ImageDrawImageRec(
+                &mut self.0,
+                src.0,
+                src_rec.into(),
+                position.into(),
+                tint.into(),
+            )
+        }
+    }
+
+    /// Draws the `src_rec` part of `src` into `dst_rec` of this image, scaled to fit,
+    /// then rotated (degrees) around `origin`.
+    #[inline]
+    pub fn draw_image_pro(
+        &mut self,
+        src: &Image,
+        src_rec: impl Into<Rectangle>,
+        dst_rec: impl Into<Rectangle>,
+        origin: impl Into<Vector2>,
+        rotation: f32,
+        tint: impl Into<ffi::Color>,
+    ) {
+        // SAFETY: `self.0` is a valid, owned image; the remaining args are by-value POD.
+        unsafe {
+            ffi::ImageDrawImagePro(
+                &mut self.0,
+                src.0,
+                src_rec.into(),
+                dst_rec.into(),
+                origin.into(),
+                rotation,
+                tint.into(),
+            )
         }
     }
 
@@ -648,6 +727,21 @@ impl Image {
         }
     }
 
+    /// Draws connected lines through `points` within an image.
+    #[inline]
+    pub fn draw_line_strip(&mut self, points: &[Vector2], color: impl Into<ffi::Color>) {
+        // SAFETY: `self.0` is a valid, owned image; raylib reads `points.len()` points
+        // from `points` and does not keep the pointer.
+        unsafe {
+            ffi::ImageDrawLineStrip(
+                &mut self.0,
+                points.as_ptr(),
+                points.len() as i32,
+                color.into(),
+            )
+        }
+    }
+
     /// Draw line within an image (Vector version)
     #[inline]
     pub fn draw_line_v(
@@ -674,6 +768,10 @@ impl Image {
     }
 
     /// Draw triangle with interpolated colors within an image
+    #[deprecated(
+        since = "6.2.0",
+        note = "raylib 6.2 renamed this; use `draw_triangle_gradient`"
+    )]
     #[inline]
     pub fn draw_triangle_ex(
         &mut self,
@@ -684,8 +782,22 @@ impl Image {
         c2: impl Into<ffi::Color>,
         c3: impl Into<ffi::Color>,
     ) {
+        self.draw_triangle_gradient(v1, v2, v3, c1, c2, c3);
+    }
+
+    /// Draw triangle with interpolated colors within an image
+    #[inline]
+    pub fn draw_triangle_gradient(
+        &mut self,
+        v1: impl Into<Vector2>,
+        v2: impl Into<Vector2>,
+        v3: impl Into<Vector2>,
+        c1: impl Into<ffi::Color>,
+        c2: impl Into<ffi::Color>,
+        c3: impl Into<ffi::Color>,
+    ) {
         unsafe {
-            ffi::ImageDrawTriangleEx(
+            ffi::ImageDrawTriangleGradient(
                 &mut self.0,
                 v1.into(),
                 v2.into(),
@@ -766,6 +878,28 @@ impl Image {
         unsafe { ffi::ImageDrawCircleV(&mut self.0, center.into(), radius, color.into()) }
     }
 
+    /// Draws a filled circle within an image, blending from `inner` at the center to
+    /// `outer` at the edge.
+    #[inline]
+    pub fn draw_circle_gradient(
+        &mut self,
+        center: impl Into<Vector2>,
+        radius: f32,
+        inner: impl Into<ffi::Color>,
+        outer: impl Into<ffi::Color>,
+    ) {
+        // SAFETY: `self.0` is a valid, owned image; the remaining args are by-value POD.
+        unsafe {
+            ffi::ImageDrawCircleGradient(
+                &mut self.0,
+                center.into(),
+                radius,
+                inner.into(),
+                outer.into(),
+            )
+        }
+    }
+
     /// Draws a rectangle within an image.
     #[inline]
     pub fn draw_rectangle(
@@ -806,16 +940,81 @@ impl Image {
         }
     }
 
-    /// Draws a rectangle within an image.
+    /// Draws a one-pixel rectangle outline within an image.
+    ///
+    /// raylib 6.2 changed this signature. The old `(rec, thickness, color)`
+    /// form is now [`Image::draw_rectangle_lines_ex`].
     #[inline]
     pub fn draw_rectangle_lines(
         &mut self,
-        rec: Rectangle,
-        thickness: i32,
+        pos_x: i32,
+        pos_y: i32,
+        width: i32,
+        height: i32,
         color: impl Into<ffi::Color>,
     ) {
+        // SAFETY: `self.0` is a valid, owned image; the remaining args are by-value POD.
         unsafe {
-            ffi::ImageDrawRectangleLines(&mut self.0, rec, thickness, color.into());
+            ffi::ImageDrawRectangleLines(&mut self.0, pos_x, pos_y, width, height, color.into());
+        }
+    }
+
+    /// Draws a rectangle outline with the given line thickness within an image.
+    #[inline]
+    pub fn draw_rectangle_lines_ex(
+        &mut self,
+        rec: impl Into<Rectangle>,
+        thick: i32,
+        color: impl Into<ffi::Color>,
+    ) {
+        // SAFETY: `self.0` is a valid, owned image; the remaining args are by-value POD.
+        unsafe {
+            ffi::ImageDrawRectangleLinesEx(&mut self.0, rec.into(), thick, color.into());
+        }
+    }
+
+    /// Draws a filled rectangle within an image, rotated (degrees) around `origin`.
+    #[inline]
+    pub fn draw_rectangle_pro(
+        &mut self,
+        rec: impl Into<Rectangle>,
+        origin: impl Into<Vector2>,
+        rotation: f32,
+        color: impl Into<ffi::Color>,
+    ) {
+        // SAFETY: `self.0` is a valid, owned image; the remaining args are by-value POD.
+        unsafe {
+            ffi::ImageDrawRectanglePro(
+                &mut self.0,
+                rec.into(),
+                origin.into(),
+                rotation,
+                color.into(),
+            );
+        }
+    }
+
+    /// Draws a filled rectangle within an image with one color per corner:
+    /// top-left, bottom-left, bottom-right, top-right.
+    #[inline]
+    pub fn draw_rectangle_gradient_ex(
+        &mut self,
+        rec: impl Into<Rectangle>,
+        top_left: impl Into<ffi::Color>,
+        bottom_left: impl Into<ffi::Color>,
+        bottom_right: impl Into<ffi::Color>,
+        top_right: impl Into<ffi::Color>,
+    ) {
+        // SAFETY: `self.0` is a valid, owned image; the remaining args are by-value POD.
+        unsafe {
+            ffi::ImageDrawRectangleGradientEx(
+                &mut self.0,
+                rec.into(),
+                top_left.into(),
+                bottom_left.into(),
+                bottom_right.into(),
+                top_right.into(),
+            );
         }
     }
 
@@ -863,6 +1062,37 @@ impl Image {
                 font_size,
                 spacing,
                 color.into(),
+            );
+        }
+    }
+
+    /// Draws text with `font` within an image, rotated (degrees) around `origin`.
+    #[allow(clippy::too_many_arguments)]
+    pub fn draw_text_pro(
+        &mut self,
+        font: impl AsRef<ffi::Font>,
+        text: &str,
+        position: impl Into<Vector2>,
+        origin: impl Into<Vector2>,
+        rotation: f32,
+        font_size: f32,
+        spacing: f32,
+        tint: impl Into<ffi::Color>,
+    ) {
+        let c_text = CString::new(text).unwrap();
+        // SAFETY: `self.0` is a valid, owned image; `c_text` outlives the call and
+        // raylib does not keep the pointer; the font is borrowed for the call only.
+        unsafe {
+            ffi::ImageDrawTextPro(
+                &mut self.0,
+                *font.as_ref(),
+                c_text.as_ptr(),
+                position.into(),
+                origin.into(),
+                rotation,
+                font_size,
+                spacing,
+                tint.into(),
             );
         }
     }
@@ -923,9 +1153,9 @@ impl Image {
         }
     }
 
-    /// Adjusts the contrast of `image`.
+    /// Adjusts the contrast of `image`, from -100 to 100.
     #[inline]
-    pub fn color_contrast(&mut self, contrast: f32) {
+    pub fn color_contrast(&mut self, contrast: i32) {
         unsafe {
             ffi::ImageColorContrast(&mut self.0, contrast);
         }
@@ -1572,6 +1802,25 @@ impl RaylibHandle {
         }
         Ok(RenderTexture2D(t))
     }
+
+    /// Loads a render texture whose color attachment uses `format`.
+    ///
+    /// [`load_render_texture`](Self::load_render_texture) always uses RGBA8. Use this
+    /// for float or single-channel targets, for example.
+    pub fn load_render_texture_ex(
+        &mut self,
+        _: &RaylibThread,
+        width: u32,
+        height: u32,
+        format: crate::consts::PixelFormat,
+    ) -> Result<RenderTexture2D, LoadTextureError> {
+        // SAFETY: needs an initialized GL context, which `&mut RaylibHandle` + `&RaylibThread` prove.
+        let t = unsafe { ffi::LoadRenderTextureEx(width as i32, height as i32, format as i32) };
+        if t.id == 0 {
+            return Err(LoadTextureError::CreateRenderTextureFailed);
+        }
+        Ok(RenderTexture2D(t))
+    }
 }
 
 impl RaylibHandle {
@@ -1629,6 +1878,71 @@ mod tests {
             .expect_err("nonexistent file should error");
     }
 
+    /// raylib 6.2 image drawing: each new wrapper writes the expected pixels.
+    #[cfg(feature = "SUPPORT_IMAGE_GENERATION")]
+    #[test]
+    fn image_draw_6_2_pixels() {
+        let black = Color::new(0, 0, 0, 255);
+        let red = Color::new(255, 0, 0, 255);
+        let green = Color::new(0, 255, 0, 255);
+        let blue = Color::new(0, 0, 255, 255);
+        let src = Image::gen_image_color(4, 4, red);
+        let mut canvas = Image::gen_image_color(32, 32, black);
+
+        canvas.draw_image(&src, 2, 2, Color::WHITE);
+        assert_eq!(canvas.get_color(3, 3), red, "draw_image copies src");
+        assert_eq!(
+            canvas.get_color(0, 0),
+            black,
+            "draw_image stays inside its rect"
+        );
+
+        canvas.draw_rectangle_lines_ex(Rectangle::new(20.0, 20.0, 10.0, 10.0), 2, blue);
+        assert_eq!(canvas.get_color(20, 25), blue, "lines_ex draws the edge");
+        assert_eq!(
+            canvas.get_color(25, 25),
+            black,
+            "lines_ex leaves the inside empty"
+        );
+
+        canvas.draw_rectangle_lines(2, 20, 10, 10, green);
+        assert_eq!(canvas.get_color(2, 25), green, "lines draws a 1px edge");
+        assert_eq!(canvas.get_color(3, 25), black, "lines is 1px thick");
+
+        canvas.draw_triangle_gradient(
+            Vector2::new(16.0, 2.0),
+            Vector2::new(10.0, 12.0),
+            Vector2::new(22.0, 12.0),
+            green,
+            green,
+            green,
+        );
+        // Barycentric interpolation can round 255 down by one.
+        let px = canvas.get_color(16, 9);
+        assert!(
+            px.r <= 2 && px.g >= 253 && px.b <= 2 && px.a >= 253,
+            "triangle_gradient fills, got {px:?}"
+        );
+
+        // The deprecated `draw` must match `draw_image_pro` with zero origin/rotation.
+        let mut a = Image::gen_image_color(16, 16, black);
+        let mut b = Image::gen_image_color(16, 16, black);
+        let (s, d) = (
+            Rectangle::new(0.0, 0.0, 4.0, 4.0),
+            Rectangle::new(4.0, 4.0, 8.0, 8.0),
+        );
+        #[allow(deprecated)]
+        a.draw(&src, s, d, Color::WHITE);
+        b.draw_image_pro(&src, s, d, Vector2::ZERO, 0.0, Color::WHITE);
+        for (x, y) in [(5, 5), (11, 11), (3, 3), (12, 12)] {
+            assert_eq!(
+                a.get_color(x, y),
+                b.get_color(x, y),
+                "draw == draw_image_pro at ({x},{y})"
+            );
+        }
+    }
+
     /// Salvaged from raylib-test/src/texture.rs `test_image_manipulations`.
     /// Exercises the Image CPU-side API without a window context.
     #[cfg(feature = "SUPPORT_IMAGE_GENERATION")]
@@ -1666,13 +1980,15 @@ mod tests {
             "checker-masked single-color image has 2-color palette"
         );
 
-        canvas.draw(
+        canvas.draw_image_pro(
             &i,
             Rectangle::new(0.0, 0.0, 20.0, 20.0),
             Rectangle::new(0.0, 0.0, 20.0, 20.0),
+            Vector2::ZERO,
+            0.0,
             Color::new(255, 255, 255, 255),
         );
-        canvas.draw_rectangle_lines(
+        canvas.draw_rectangle_lines_ex(
             Rectangle::new(20.0, 0.0, 20.0, 20.0),
             4,
             Color::new(0, 228, 48, 255),
@@ -1686,7 +2002,7 @@ mod tests {
 
         canvas.color_tint(Color::new(255, 109, 194, 255));
         canvas.color_invert();
-        canvas.color_contrast(0.5);
+        canvas.color_contrast(50);
         canvas.color_brightness(128);
         canvas.color_replace(Color::new(0, 228, 48, 255), Color::new(230, 41, 55, 255));
 

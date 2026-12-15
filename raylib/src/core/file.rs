@@ -257,6 +257,24 @@ impl RaylibHandle {
         unsafe { ffi::IsPathFile(c_str.as_ptr()) }
     }
 
+    /// Check if a file is hidden.
+    ///
+    /// On Windows this reads the file's "hidden" attribute (a missing file is not
+    /// hidden). On other systems a file is hidden when its name starts with `.`
+    /// (except `.` and `..`); the file does not have to exist.
+    ///
+    /// Any interior NUL bytes in `file_path` are stripped before the FFI call.
+    #[must_use]
+    pub fn is_file_hidden<A>(&self, file_path: A) -> bool
+    where
+        A: Into<OsString>,
+    {
+        let c_str = os_to_cstring(file_path);
+        // SAFETY: `c_str` is a valid NUL-terminated string that outlives the call;
+        // raylib only reads it.
+        unsafe { ffi::IsFileHidden(c_str.as_ptr()) }
+    }
+
     /// Load directory filepaths
     pub fn load_directory_files<A>(&self, dir_path: A) -> FilePathList
     where

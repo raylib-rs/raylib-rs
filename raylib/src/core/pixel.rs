@@ -111,11 +111,8 @@ fn validate_slice(len: usize, format: PixelFormat) -> Result<usize, PixelColorEr
 pub fn get_pixel_color(bytes: &[u8], format: PixelFormat) -> Result<Color, PixelColorError> {
     validate_slice(bytes.len(), format)?;
     // SAFETY: validate_slice ensured `bytes.len() >= bytes_per_pixel(format)`,
-    // so raylib reads only within the slice. GetPixelColor's signature is
-    // `void *` even though the C body only reads from srcPtr (verified in
-    // raylib-sys/raylib/src/rtextures.c around line 5174), so casting
-    // `*const u8` to `*mut u8` is sound.
-    Ok(unsafe { ffi::GetPixelColor(bytes.as_ptr() as *mut _, format as i32) })
+    // so raylib reads only within the slice (`srcPtr` is `const void *`).
+    Ok(unsafe { ffi::GetPixelColor(bytes.as_ptr().cast(), format as i32) })
 }
 
 /// Write `color` into `bytes` encoded as `format`.

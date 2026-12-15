@@ -29,7 +29,7 @@ pkg-config = "0.3"
 
 [features]
 # default features follow the cmake version: https://github.com/raysan5/raylib/wiki/CMake-Build-Options
-# NOTE: flags are reconciled against raylib 6.0 config.h (see docs/superpowers/notes/ws1-config-reconcile.md)
+# NOTE: flags are reconciled against raylib 6.2 config.h (see docs/superpowers/notes/ws1-config-reconcile.md)
 default = [
   "GLFW_BUILD_X11",
   "SUPPORT_AUTOMATION_EVENTS",
@@ -55,6 +55,7 @@ default = [
   "SUPPORT_FILEFORMAT_WAV",
   "SUPPORT_FILEFORMAT_XM",
   "SUPPORT_GESTURES_SYSTEM",
+  "SUPPORT_GPU_SKINNING",
   "SUPPORT_IMAGE_EXPORT",
   "SUPPORT_IMAGE_GENERATION",
   "SUPPORT_MESH_GENERATION",
@@ -129,6 +130,7 @@ full = [
   "SUPPORT_FILEFORMAT_MTL",
   "SUPPORT_FILEFORMAT_OBJ",
   "SUPPORT_FILEFORMAT_OGG",
+  "SUPPORT_FILEFORMAT_PEP",
   "SUPPORT_FILEFORMAT_PIC",
   "SUPPORT_FILEFORMAT_PKM",
   "SUPPORT_FILEFORMAT_PNG",
@@ -203,6 +205,7 @@ SUPPORT_FILEFORMAT_MP3 = []
 SUPPORT_FILEFORMAT_MTL = []
 SUPPORT_FILEFORMAT_OBJ = []
 SUPPORT_FILEFORMAT_OGG = []
+SUPPORT_FILEFORMAT_PEP = []
 SUPPORT_FILEFORMAT_PIC = []
 SUPPORT_FILEFORMAT_PKM = []
 SUPPORT_FILEFORMAT_PNG = []

@@ -42,7 +42,7 @@ fn main() {
     let mut parrots = Image::load_image("resources/textures/parrots.png").unwrap(); // Load image in CPU memory (RAM)
 
     // Draw one image over the other with a scaling of 1.5f
-    parrots.draw(
+    parrots.draw_image_pro(
         &cat,
         Rectangle::new(0.0, 0.0, cat.width() as f32, cat.height() as f32),
         Rectangle::new(
@@ -51,6 +51,8 @@ fn main() {
             cat.width() as f32 * 1.5,
             cat.height() as f32 * 1.5,
         ),
+        Vector2::ZERO,
+        0.0,
         Color::WHITE,
     );
     parrots.crop(Rectangle::new(

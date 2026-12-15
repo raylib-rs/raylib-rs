@@ -181,6 +181,12 @@ fn build_with_cmake(src_path: &str) {
         .define("CUSTOMIZE_BUILD", "ON"); // MUST BE ON or else it'll ignore all other flags
     features_from_env(builder);
 
+    // raylib 6.2's rlsw.h expands variadic macros inside `#if`, which MSVC's legacy
+    // preprocessor mis-parses (C1012). The conforming preprocessor handles it.
+    if cfg!(feature = "software_renderer") && target.contains("msvc") {
+        builder.cflag("/Zc:preprocessor");
+    }
+
     // Scope implementing flags for forcing OpenGL version
     // See all possible flags at https://github.com/raysan5/raylib/wiki/CMake-Build-Options
     {
@@ -768,6 +774,7 @@ fn features_from_env(cmake: &mut Config) {
     cmake.define("SUPPORT_FILEFORMAT_HDR", bstr(cfg!(feature = "SUPPORT_FILEFORMAT_HDR")));
     cmake.define("SUPPORT_FILEFORMAT_PIC", bstr(cfg!(feature = "SUPPORT_FILEFORMAT_PIC")));
     cmake.define("SUPPORT_FILEFORMAT_PNM", bstr(cfg!(feature = "SUPPORT_FILEFORMAT_PNM")));
+    cmake.define("SUPPORT_FILEFORMAT_PEP", bstr(cfg!(feature = "SUPPORT_FILEFORMAT_PEP")));
     cmake.define("SUPPORT_FILEFORMAT_KTX", bstr(cfg!(feature = "SUPPORT_FILEFORMAT_KTX")));
     cmake.define("SUPPORT_FILEFORMAT_ASTC", bstr(cfg!(feature = "SUPPORT_FILEFORMAT_ASTC")));
     cmake.define("SUPPORT_FILEFORMAT_PKM", bstr(cfg!(feature = "SUPPORT_FILEFORMAT_PKM")));

@@ -10,3 +10,7 @@
 #                     # PNG or placeholder)
 #
 # Starts empty.
+
+[[example]]
+name = "gl_scissor_shapes"
+skip = true  # stencil clipping via raw GL; rlsw (software_renderer) has no stencil buffer
