@@ -1,20 +1,20 @@
 /*******************************************************************************************
-*
-*   raylib [shapes] example - penrose tile
-*
-*   Example complexity rating: [★★★★] 4/4
-*
-*   Example originally created with raylib 5.5, last time updated with raylib 6.0
-*   Based on: https://processing.org/examples/penrosetile.html
-*
-*   Example contributed by David Buzatto (@davidbuzatto) and reviewed by Ramon Santamaria (@raysan5)
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2025 David Buzatto (@davidbuzatto)
-*
-********************************************************************************************/
+ *
+ *   raylib [shapes] example - penrose tile
+ *
+ *   Example complexity rating: [★★★★] 4/4
+ *
+ *   Example originally created with raylib 5.5, last time updated with raylib 6.0
+ *   Based on: https://processing.org/examples/penrosetile.html
+ *
+ *   Example contributed by David Buzatto (@davidbuzatto) and reviewed by Ramon Santamaria (@raysan5)
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2025 David Buzatto (@davidbuzatto)
+ *
+ ********************************************************************************************/
 
 use raylib::prelude::*;
 use raylib_showcase::SourceViewer;

@@ -1,23 +1,23 @@
 /*******************************************************************************************
-*
-*   raylib [models] example - loading m3d
-*
-*   Example complexity rating: [★★☆☆] 2/4
-*
-*   Example originally created with raylib 4.5, last time updated with raylib 4.5
-*
-*   Example contributed by bzt (@bztsrc) and reviewed by Ramon Santamaria (@raysan5)
-*
-*   NOTES:
-*     - Model3D (M3D) fileformat specs: https://gitlab.com/bztsrc/model3d
-*     - Bender M3D exported: https://gitlab.com/bztsrc/model3d/-/tree/master/blender
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2022-2025 bzt (@bztsrc)
-*
-********************************************************************************************/
+ *
+ *   raylib [models] example - loading m3d
+ *
+ *   Example complexity rating: [★★☆☆] 2/4
+ *
+ *   Example originally created with raylib 4.5, last time updated with raylib 4.5
+ *
+ *   Example contributed by bzt (@bztsrc) and reviewed by Ramon Santamaria (@raysan5)
+ *
+ *   NOTES:
+ *     - Model3D (M3D) fileformat specs: https://gitlab.com/bztsrc/model3d
+ *     - Bender M3D exported: https://gitlab.com/bztsrc/model3d/-/tree/master/blender
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2022-2025 bzt (@bztsrc)
+ *
+ ********************************************************************************************/
 
 use raylib::ffi;
 use raylib::prelude::*;

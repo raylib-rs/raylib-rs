@@ -1,19 +1,19 @@
 /*******************************************************************************************
-*
-*   raylib [core] example - text file loading
-*
-*   Example complexity rating: [★☆☆☆] 1/4
-*
-*   Example originally created with raylib 5.5, last time updated with raylib 5.6
-*
-*   Example contributed by Aanjishnu Bhattacharyya (@NimComPoo-04) and reviewed by Ramon Santamaria (@raysan5)
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 0 Aanjishnu Bhattacharyya (@NimComPoo-04)
-*
-********************************************************************************************/
+ *
+ *   raylib [core] example - text file loading
+ *
+ *   Example complexity rating: [★☆☆☆] 1/4
+ *
+ *   Example originally created with raylib 5.5, last time updated with raylib 5.6
+ *
+ *   Example contributed by Aanjishnu Bhattacharyya (@NimComPoo-04) and reviewed by Ramon Santamaria (@raysan5)
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 0 Aanjishnu Bhattacharyya (@NimComPoo-04)
+ *
+ ********************************************************************************************/
 
 use raylib::prelude::*;
 use raylib_showcase::SourceViewer;

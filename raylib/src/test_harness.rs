@@ -142,7 +142,7 @@ pub fn normalize_readback(img: &mut Image) {
     // (no aliasing). We only swap two in-bounds bytes per 4-byte chunk.
     unsafe {
         let bytes = std::slice::from_raw_parts_mut(img.data() as *mut u8, len);
-        for px in bytes.chunks_exact_mut(4) {
+        for px in bytes.as_chunks_mut::<4>().0 {
             px.swap(0, 2);
         }
     }

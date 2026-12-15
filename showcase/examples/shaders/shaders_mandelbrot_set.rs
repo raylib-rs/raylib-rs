@@ -1,25 +1,25 @@
 /*******************************************************************************************
-*
-*   raylib [shaders] example - mandelbrot set
-*
-*   Example complexity rating: [★★★☆] 3/4
-*
-*   NOTE: This example requires raylib OpenGL 3.3 or ES2 versions for shaders support,
-*         OpenGL 1.1 does not support shaders, recompile raylib to OpenGL 3.3 version
-*
-*   NOTE: Shaders used in this example are #version 330 (OpenGL 3.3)
-*
-*   Example originally created with raylib 6.0, last time updated with raylib 6.0
-*
-*   Example contributed by Jordi Santonja (@JordSant)
-*   Based on previous work by Josh Colclough (@joshcol9232)
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2025 Jordi Santonja (@JordSant)
-*
-********************************************************************************************/
+ *
+ *   raylib [shaders] example - mandelbrot set
+ *
+ *   Example complexity rating: [★★★☆] 3/4
+ *
+ *   NOTE: This example requires raylib OpenGL 3.3 or ES2 versions for shaders support,
+ *         OpenGL 1.1 does not support shaders, recompile raylib to OpenGL 3.3 version
+ *
+ *   NOTE: Shaders used in this example are #version 330 (OpenGL 3.3)
+ *
+ *   Example originally created with raylib 6.0, last time updated with raylib 6.0
+ *
+ *   Example contributed by Jordi Santonja (@JordSant)
+ *   Based on previous work by Josh Colclough (@joshcol9232)
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2025 Jordi Santonja (@JordSant)
+ *
+ ********************************************************************************************/
 
 use raylib::core::shaders::RaylibShader;
 use raylib::prelude::*;

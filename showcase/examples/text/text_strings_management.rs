@@ -1,19 +1,19 @@
 /*******************************************************************************************
-*
-*   raylib [text] example - strings management
-*
-*   Example complexity rating: [★★★☆] 3/4
-*
-*   Example originally created with raylib 6.0, last time updated with raylib 6.0
-*
-*   Example contributed by David Buzatto (@davidbuzatto) and reviewed by Ramon Santamaria (@raysan5)
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2025 David Buzatto (@davidbuzatto)
-*
-********************************************************************************************/
+ *
+ *   raylib [text] example - strings management
+ *
+ *   Example complexity rating: [★★★☆] 3/4
+ *
+ *   Example originally created with raylib 6.0, last time updated with raylib 6.0
+ *
+ *   Example contributed by David Buzatto (@davidbuzatto) and reviewed by Ramon Santamaria (@raysan5)
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2025 David Buzatto (@davidbuzatto)
+ *
+ ********************************************************************************************/
 
 use raylib::prelude::*;
 use raylib_showcase::SourceViewer;
@@ -273,11 +273,11 @@ fn main() {
         }
 
         // Releases any text particle the was grabbed
-        if rl.is_mouse_button_released(MouseButton::MOUSE_BUTTON_LEFT) {
-            if let Some(i) = grabbed_index {
-                text_particles[i].grabbed = false;
-                grabbed_index = None;
-            }
+        if rl.is_mouse_button_released(MouseButton::MOUSE_BUTTON_LEFT)
+            && let Some(i) = grabbed_index
+        {
+            text_particles[i].grabbed = false;
+            grabbed_index = None;
         }
 
         // Slice os shatter a text particle

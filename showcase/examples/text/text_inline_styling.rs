@@ -1,19 +1,19 @@
 /*******************************************************************************************
-*
-*   raylib [text] example - inline styling
-*
-*   Example complexity rating: [★★★☆] 3/4
-*
-*   Example originally created with raylib 6.0, last time updated with raylib 6.0
-*
-*   Example contributed by Wagner Barongello (@SultansOfCode) and reviewed by Ramon Santamaria (@raysan5)
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2025 Wagner Barongello (@SultansOfCode) and Ramon Santamaria (@raysan5)
-*
-********************************************************************************************/
+ *
+ *   raylib [text] example - inline styling
+ *
+ *   Example complexity rating: [★★★☆] 3/4
+ *
+ *   Example originally created with raylib 6.0, last time updated with raylib 6.0
+ *
+ *   Example contributed by Wagner Barongello (@SultansOfCode) and reviewed by Ramon Santamaria (@raysan5)
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2025 Wagner Barongello (@SultansOfCode) and Ramon Santamaria (@raysan5)
+ *
+ ********************************************************************************************/
 
 use raylib::core::drawing::RaylibDraw;
 use raylib::core::text::RaylibFont;

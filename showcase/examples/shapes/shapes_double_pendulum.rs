@@ -1,19 +1,19 @@
 /*******************************************************************************************
-*
-*   raylib [shapes] example - double pendulum
-*
-*   Example complexity rating: [★★☆☆] 2/4
-*
-*   Example originally created with raylib 5.5, last time updated with raylib 5.5
-*
-*   Example contributed by JoeCheong (@Joecheong2006) and reviewed by Ramon Santamaria (@raysan5)
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2025 JoeCheong (@Joecheong2006)
-*
-********************************************************************************************/
+ *
+ *   raylib [shapes] example - double pendulum
+ *
+ *   Example complexity rating: [★★☆☆] 2/4
+ *
+ *   Example originally created with raylib 5.5, last time updated with raylib 5.5
+ *
+ *   Example contributed by JoeCheong (@Joecheong2006) and reviewed by Ramon Santamaria (@raysan5)
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2025 JoeCheong (@Joecheong2006)
+ *
+ ********************************************************************************************/
 
 use raylib::prelude::*;
 use raylib_showcase::SourceViewer;

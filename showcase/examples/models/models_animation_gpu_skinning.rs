@@ -1,22 +1,22 @@
 /*******************************************************************************************
-*
-*   raylib [models] example - animation gpu skinning
-*
-*   Example complexity rating: [★★★☆] 3/4
-*
-*   Example originally created with raylib 4.5, last time updated with raylib 4.5
-*
-*   Example contributed by Daniel Holden (@orangeduck) and reviewed by Ramon Santamaria (@raysan5)
-*
-*   WARNING: GPU skinning must be enabled in raylib with a compilation flag,
-*   if not enabled, CPU skinning will be used instead
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2024-2025 Daniel Holden (@orangeduck)
-*
-********************************************************************************************/
+ *
+ *   raylib [models] example - animation gpu skinning
+ *
+ *   Example complexity rating: [★★★☆] 3/4
+ *
+ *   Example originally created with raylib 4.5, last time updated with raylib 4.5
+ *
+ *   Example contributed by Daniel Holden (@orangeduck) and reviewed by Ramon Santamaria (@raysan5)
+ *
+ *   WARNING: GPU skinning must be enabled in raylib with a compilation flag,
+ *   if not enabled, CPU skinning will be used instead
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2024-2025 Daniel Holden (@orangeduck)
+ *
+ ********************************************************************************************/
 
 use raylib::prelude::*;
 use raylib_showcase::SourceViewer;

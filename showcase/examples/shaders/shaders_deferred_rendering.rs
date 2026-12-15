@@ -1,21 +1,21 @@
 /*******************************************************************************************
-*
-*   raylib [shaders] example - deferred rendering
-*
-*   Example complexity rating: [★★★★] 4/4
-*
-*   NOTE: This example requires raylib OpenGL 3.3 or OpenGL ES 3.0
-*
-*   Example originally created with raylib 4.5, last time updated with raylib 4.5
-*
-*   Example contributed by Justin Andreas Lacoste (@27justin) and reviewed by Ramon Santamaria (@raysan5)
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2023-2025 Justin Andreas Lacoste (@27justin)
-*
-********************************************************************************************/
+ *
+ *   raylib [shaders] example - deferred rendering
+ *
+ *   Example complexity rating: [★★★★] 4/4
+ *
+ *   NOTE: This example requires raylib OpenGL 3.3 or OpenGL ES 3.0
+ *
+ *   Example originally created with raylib 4.5, last time updated with raylib 4.5
+ *
+ *   Example contributed by Justin Andreas Lacoste (@27justin) and reviewed by Ramon Santamaria (@raysan5)
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2023-2025 Justin Andreas Lacoste (@27justin)
+ *
+ ********************************************************************************************/
 
 use raylib::core::shaders::RaylibShader;
 use raylib::ffi;

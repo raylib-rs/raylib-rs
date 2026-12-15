@@ -1,30 +1,30 @@
 /*******************************************************************************************
-*
-*   raylib [others] example - OpenGL interoperatibility
-*
-*   Example complexity rating: [★★★★] 4/4
-*
-*   Example originally created with raylib 3.8, last time updated with raylib 4.0
-*
-*   Example contributed by Stephan Soller (@arkanis) and reviewed by Ramon Santamaria (@raysan5)
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2021-2025 Stephan Soller (@arkanis) and Ramon Santamaria (@raysan5)
-*
-********************************************************************************************
-*
-*   Mixes raylib and plain OpenGL code to draw a GL_POINTS based particle system. The
-*   primary point is to demonstrate raylib and OpenGL interop
-*
-*   rlgl batched draw operations internally so we have to flush the current batch before
-*   doing our own OpenGL work (rlDrawRenderBatchActive())
-*
-*   The example also demonstrates how to get the current model view projection matrix of
-*   raylib. That way raylib cameras and so on work as expected
-*
-********************************************************************************************/
+ *
+ *   raylib [others] example - OpenGL interoperatibility
+ *
+ *   Example complexity rating: [★★★★] 4/4
+ *
+ *   Example originally created with raylib 3.8, last time updated with raylib 4.0
+ *
+ *   Example contributed by Stephan Soller (@arkanis) and reviewed by Ramon Santamaria (@raysan5)
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2021-2025 Stephan Soller (@arkanis) and Ramon Santamaria (@raysan5)
+ *
+ ********************************************************************************************
+ *
+ *   Mixes raylib and plain OpenGL code to draw a GL_POINTS based particle system. The
+ *   primary point is to demonstrate raylib and OpenGL interop
+ *
+ *   rlgl batched draw operations internally so we have to flush the current batch before
+ *   doing our own OpenGL work (rlDrawRenderBatchActive())
+ *
+ *   The example also demonstrates how to get the current model view projection matrix of
+ *   raylib. That way raylib cameras and so on work as expected
+ *
+ ********************************************************************************************/
 
 use raylib::ffi;
 use raylib::prelude::*;

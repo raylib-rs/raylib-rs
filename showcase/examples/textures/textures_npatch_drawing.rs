@@ -1,21 +1,21 @@
 /*******************************************************************************************
-*
-*   raylib [textures] example - npatch drawing
-*
-*   Example complexity rating: [★★★☆] 3/4
-*
-*   NOTE: Images are loaded in CPU memory (RAM); textures are loaded in GPU memory (VRAM)
-*
-*   Example originally created with raylib 2.0, last time updated with raylib 2.5
-*
-*   Example contributed by Jorge A. Gomes (@overdev) and reviewed by Ramon Santamaria (@raysan5)
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2018-2025 Jorge A. Gomes (@overdev) and Ramon Santamaria (@raysan5)
-*
-********************************************************************************************/
+ *
+ *   raylib [textures] example - npatch drawing
+ *
+ *   Example complexity rating: [★★★☆] 3/4
+ *
+ *   NOTE: Images are loaded in CPU memory (RAM); textures are loaded in GPU memory (VRAM)
+ *
+ *   Example originally created with raylib 2.0, last time updated with raylib 2.5
+ *
+ *   Example contributed by Jorge A. Gomes (@overdev) and reviewed by Ramon Santamaria (@raysan5)
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2018-2025 Jorge A. Gomes (@overdev) and Ramon Santamaria (@raysan5)
+ *
+ ********************************************************************************************/
 
 use raylib::prelude::*;
 use raylib_showcase::SourceViewer;

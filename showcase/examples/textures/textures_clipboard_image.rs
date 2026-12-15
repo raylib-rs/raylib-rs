@@ -1,19 +1,19 @@
 /*******************************************************************************************
-*
-*   raylib [textures] example - clipboard image
-*
-*   Example complexity rating: [★☆☆☆] 1/4
-*
-*   Example originally created with raylib 6.0, last time updated with raylib 6.0
-*
-*   Example contributed by Maicon Santana (@maiconpintoabreu) and reviewed by Ramon Santamaria (@raysan5)
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2026 Maicon Santana (@maiconpintoabreu)
-*
-********************************************************************************************/
+ *
+ *   raylib [textures] example - clipboard image
+ *
+ *   Example complexity rating: [★☆☆☆] 1/4
+ *
+ *   Example originally created with raylib 6.0, last time updated with raylib 6.0
+ *
+ *   Example contributed by Maicon Santana (@maiconpintoabreu) and reviewed by Ramon Santamaria (@raysan5)
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2026 Maicon Santana (@maiconpintoabreu)
+ *
+ ********************************************************************************************/
 
 use raylib::prelude::*;
 use raylib_showcase::SourceViewer;
@@ -110,22 +110,22 @@ fn main() {
             reason = "C-parity: mirrors the C for (i = 0; i < n; i++) indexed loop"
         )]
         for i in 0..current_collection_index {
-            if let Some(ref tex) = collection[i].texture {
-                if tex.is_texture_valid() {
-                    d.draw_texture_pro(
-                        tex,
-                        Rectangle::new(0.0, 0.0, tex.width() as f32, tex.height() as f32),
-                        Rectangle::new(
-                            collection[i].position.x,
-                            collection[i].position.y,
-                            tex.width() as f32,
-                            tex.height() as f32,
-                        ),
-                        Vector2::new(tex.width() as f32 * 0.5, tex.height() as f32 * 0.5),
-                        0.0,
-                        Color::WHITE,
-                    );
-                }
+            if let Some(ref tex) = collection[i].texture
+                && tex.is_texture_valid()
+            {
+                d.draw_texture_pro(
+                    tex,
+                    Rectangle::new(0.0, 0.0, tex.width() as f32, tex.height() as f32),
+                    Rectangle::new(
+                        collection[i].position.x,
+                        collection[i].position.y,
+                        tex.width() as f32,
+                        tex.height() as f32,
+                    ),
+                    Vector2::new(tex.width() as f32 * 0.5, tex.height() as f32 * 0.5),
+                    0.0,
+                    Color::WHITE,
+                );
             }
         }
 

@@ -1,10 +1,11 @@
-# Pins the Rust toolchain for this repo. rustup reads this automatically.
-# Project MSRV is 1.88 (edition 2024 itself only needs 1.85; the floor is
-# driven by transitive deps — wasip2 requires 1.87 — plus let-chains). Dev
-# builds on the same version so MSRV violations surface locally; CI's
-# `stable` jobs cover the other end.
+# Pins the dev toolchain for this repo. rustup reads this automatically, so
+# every plain `cargo` call (locally and in CI) uses it.
+# This is NOT the MSRV. The MSRV is `rust-version = "1.88"` in the crate
+# manifests, and check.yml's `msrv` job proves it with `cargo +1.88.0 build`.
+# Clippy's `incompatible_msrv` lint also reads `rust-version`, so newer std
+# APIs are flagged here even though the dev toolchain is newer.
 [toolchain]
-channel = "1.88.0"
+channel = "1.100.1"
 components = ["rustfmt", "clippy"]
 # thumbv7em-none-eabihf: no-std proof target for raylib-sys (check.yml `no-std` job)
 targets = ["wasm32-unknown-emscripten", "thumbv7em-none-eabihf"]

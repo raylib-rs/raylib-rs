@@ -1,19 +1,19 @@
 /*******************************************************************************************
-*
-*   raylib [shaders] example - rounded rectangle
-*
-*   Example complexity rating: [★★★☆] 3/4
-*
-*   Example originally created with raylib 5.5, last time updated with raylib 5.5
-*
-*   Example contributed by Anstro Pleuton (@anstropleuton) and reviewed by Ramon Santamaria (@raysan5)
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2025 Anstro Pleuton (@anstropleuton)
-*
-********************************************************************************************/
+ *
+ *   raylib [shaders] example - rounded rectangle
+ *
+ *   Example complexity rating: [★★★☆] 3/4
+ *
+ *   Example originally created with raylib 5.5, last time updated with raylib 5.5
+ *
+ *   Example contributed by Anstro Pleuton (@anstropleuton) and reviewed by Ramon Santamaria (@raysan5)
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2025 Anstro Pleuton (@anstropleuton)
+ *
+ ********************************************************************************************/
 
 use raylib::core::shaders::RaylibShader;
 use raylib::prelude::*;

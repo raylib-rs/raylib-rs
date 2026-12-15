@@ -1,19 +1,19 @@
 /*******************************************************************************************
-*
-*   raylib [core] example - clipboard text
-*
-*   Example complexity rating: [★★☆☆] 2/4
-*
-*   Example originally created with raylib 6.0, last time updated with raylib 6.0
-*
-*   Example contributed by Ananth S (@Ananth1839) and reviewed by Ramon Santamaria (@raysan5)
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2025 Ananth S (@Ananth1839)
-*
-********************************************************************************************/
+ *
+ *   raylib [core] example - clipboard text
+ *
+ *   Example complexity rating: [★★☆☆] 2/4
+ *
+ *   Example originally created with raylib 6.0, last time updated with raylib 6.0
+ *
+ *   Example contributed by Ananth S (@Ananth1839) and reviewed by Ramon Santamaria (@raysan5)
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2025 Ananth S (@Ananth1839)
+ *
+ ********************************************************************************************/
 
 use raylib::prelude::*;
 use raylib_showcase::SourceViewer;
@@ -91,12 +91,12 @@ fn main() {
                 rl.set_clipboard_text(&input_buffer).ok();
             }
 
-            if rl.is_key_pressed(KeyboardKey::KEY_V) {
-                if let Ok(s) = rl.get_clipboard_text() {
-                    clipboard_text = s.clone();
-                    input_buffer.clear();
-                    input_buffer.push_str(&clipboard_text);
-                }
+            if rl.is_key_pressed(KeyboardKey::KEY_V)
+                && let Ok(s) = rl.get_clipboard_text()
+            {
+                clipboard_text = s.clone();
+                input_buffer.clear();
+                input_buffer.push_str(&clipboard_text);
             }
         }
         viewer.update(&mut rl, &thread);

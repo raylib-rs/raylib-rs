@@ -1,24 +1,24 @@
 /*******************************************************************************************
-*
-*   raylib [audio] example - stream callback
-*
-*   Example complexity rating: [★★★☆] 3/4
-*
-*   Example originally created with raylib 6.0, last time updated with raylib 6.0
-*
-*   Example created by Dan Hoang (@dan-hoang) and reviewed by Ramon Santamaria (@raysan5)
-*
-*   NOTE: Example sends a wave to the audio device,
-*     user gets the choice of four waves: sine, square, triangle, and sawtooth
-*     A stream is set up to play to the audio device; stream is hooked to a callback that
-*     generates a wave, that is determined by user choice
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2026 Dan Hoang (@dan-hoang)
-*
-********************************************************************************************/
+ *
+ *   raylib [audio] example - stream callback
+ *
+ *   Example complexity rating: [★★★☆] 3/4
+ *
+ *   Example originally created with raylib 6.0, last time updated with raylib 6.0
+ *
+ *   Example created by Dan Hoang (@dan-hoang) and reviewed by Ramon Santamaria (@raysan5)
+ *
+ *   NOTE: Example sends a wave to the audio device,
+ *     user gets the choice of four waves: sine, square, triangle, and sawtooth
+ *     A stream is set up to play to the audio device; stream is hooked to a callback that
+ *     generates a wave, that is determined by user choice
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2026 Dan Hoang (@dan-hoang)
+ *
+ ********************************************************************************************/
 
 use raylib::core::callbacks::audio_stream_callback::{
     set_audio_stream_callback, unset_audio_stream_callback,

@@ -1,37 +1,37 @@
 /*******************************************************************************************
-*
-*   raygui - controls test suite
-*
-*   TEST CONTROLS:
-*       - GuiDropdownBox()
-*       - GuiCheckBox()
-*       - GuiSpinner()
-*       - GuiValueBox()
-*       - GuiTextBox()
-*       - GuiButton()
-*       - GuiComboBox()
-*       - GuiListView()
-*       - GuiToggleGroup()
-*       - GuiColorPicker()
-*       - GuiSlider()
-*       - GuiSliderBar()
-*       - GuiProgressBar()
-*       - GuiColorBarAlpha()
-*       - GuiScrollPanel()
-*
-*
-*   DEPENDENCIES:
-*       raylib 6.1-dev      - Windowing/input management and drawing
-*       raygui 5.0-dev      - Immediate-mode GUI controls with custom styling and icons
-*
-*   COMPILATION (Windows - MinGW):
-*       gcc -o $(NAME_PART).exe $(FILE_NAME) -I../../src -lraylib -lopengl32 -lgdi32 -std=c99
-*
-*   LICENSE: zlib/libpng
-*
-*   Copyright (c) 2016-2026 Ramon Santamaria (@raysan5)
-*
-**********************************************************************************************/
+ *
+ *   raygui - controls test suite
+ *
+ *   TEST CONTROLS:
+ *       - GuiDropdownBox()
+ *       - GuiCheckBox()
+ *       - GuiSpinner()
+ *       - GuiValueBox()
+ *       - GuiTextBox()
+ *       - GuiButton()
+ *       - GuiComboBox()
+ *       - GuiListView()
+ *       - GuiToggleGroup()
+ *       - GuiColorPicker()
+ *       - GuiSlider()
+ *       - GuiSliderBar()
+ *       - GuiProgressBar()
+ *       - GuiColorBarAlpha()
+ *       - GuiScrollPanel()
+ *
+ *
+ *   DEPENDENCIES:
+ *       raylib 6.1-dev      - Windowing/input management and drawing
+ *       raygui 5.0-dev      - Immediate-mode GUI controls with custom styling and icons
+ *
+ *   COMPILATION (Windows - MinGW):
+ *       gcc -o $(NAME_PART).exe $(FILE_NAME) -I../../src -lraylib -lopengl32 -lgdi32 -std=c99
+ *
+ *   LICENSE: zlib/libpng
+ *
+ *   Copyright (c) 2016-2026 Ramon Santamaria (@raysan5)
+ *
+ **********************************************************************************************/
 
 // Note: the C example references a sidecar `gui_value_box_float.c`, but it is a *separate*
 // minimal demo (not a helper #included by controls_test_suite.c). The safe `gui_value_box_float`
@@ -173,13 +173,12 @@ fn main() {
 
         if rl.is_file_dropped() {
             let dropped_files = rl.load_dropped_files();
-            if dropped_files.count() > 0 {
-                if let Some(p) = dropped_files.paths().first() {
-                    if Path::new(p).extension().and_then(|s| s.to_str()) == Some("rgs") {
-                        let mut d = rl.begin_drawing(&thread);
-                        d.gui_load_style(p);
-                    }
-                }
+            if dropped_files.count() > 0
+                && let Some(p) = dropped_files.paths().first()
+                && Path::new(p).extension().and_then(|s| s.to_str()) == Some("rgs")
+            {
+                let mut d = rl.begin_drawing(&thread);
+                d.gui_load_style(p);
             }
             // dropped_files unloaded on Drop.
         }

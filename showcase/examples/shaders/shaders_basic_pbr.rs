@@ -1,23 +1,23 @@
 /*******************************************************************************************
-*
-*   raylib [shaders] example - basic pbr
-*
-*   Example complexity rating: [★★★★] 4/4
-*
-*   Example originally created with raylib 5.0, last time updated with raylib 5.5
-*
-*   Example contributed by Afan OLOVCIC (@_DevDad) and reviewed by Ramon Santamaria (@raysan5)
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2023-2025 Afan OLOVCIC (@_DevDad)
-*
-*   Model: "Old Rusty Car" (https://skfb.ly/LxRy) by Renafox,
-*   licensed under Creative Commons Attribution-NonCommercial
-*   (http://creativecommons.org/licenses/by-nc/4.0/)
-*
-********************************************************************************************/
+ *
+ *   raylib [shaders] example - basic pbr
+ *
+ *   Example complexity rating: [★★★★] 4/4
+ *
+ *   Example originally created with raylib 5.0, last time updated with raylib 5.5
+ *
+ *   Example contributed by Afan OLOVCIC (@_DevDad) and reviewed by Ramon Santamaria (@raysan5)
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2023-2025 Afan OLOVCIC (@_DevDad)
+ *
+ *   Model: "Old Rusty Car" (https://skfb.ly/LxRy) by Renafox,
+ *   licensed under Creative Commons Attribution-NonCommercial
+ *   (http://creativecommons.org/licenses/by-nc/4.0/)
+ *
+ ********************************************************************************************/
 
 use raylib::core::shaders::RaylibShader;
 use raylib::ffi;

@@ -1,19 +1,19 @@
 /*******************************************************************************************
-*
-*   raygui - image exporter
-*
-*   DEPENDENCIES:
-*       raylib 6.1-dev      - Windowing/input management and drawing
-*       raygui 5.0-dev      - Immediate-mode GUI controls with custom styling and icons
-*
-*   COMPILATION (Windows - MinGW):
-*       gcc -o $(NAME_PART).exe $(FILE_NAME) -I../../src -lraylib -lopengl32 -lgdi32 -std=c99
-*
-*   LICENSE: zlib/libpng
-*
-*   Copyright (c) 2015-2026 Ramon Santamaria (@raysan5)
-*
-********************************************************************************************/
+ *
+ *   raygui - image exporter
+ *
+ *   DEPENDENCIES:
+ *       raylib 6.1-dev      - Windowing/input management and drawing
+ *       raygui 5.0-dev      - Immediate-mode GUI controls with custom styling and icons
+ *
+ *   COMPILATION (Windows - MinGW):
+ *       gcc -o $(NAME_PART).exe $(FILE_NAME) -I../../src -lraylib -lopengl32 -lgdi32 -std=c99
+ *
+ *   LICENSE: zlib/libpng
+ *
+ *   Copyright (c) 2015-2026 Ramon Santamaria (@raysan5)
+ *
+ ********************************************************************************************/
 
 use raylib::prelude::*;
 use raylib_showcase::SourceViewer;
@@ -78,24 +78,23 @@ fn main() {
         if rl.is_file_dropped() {
             let dropped_files = rl.load_dropped_files();
 
-            if dropped_files.count() == 1 {
-                if let Some(path) = dropped_files.paths().first() {
-                    if let Ok(im_temp) = Image::load_image(path) {
-                        image = Some(im_temp);
-                        let img_ref = image.as_ref().unwrap();
-                        if let Ok(tex) = rl.load_texture_from_image(&thread, img_ref) {
-                            texture = Some(tex);
+            if dropped_files.count() == 1
+                && let Some(path) = dropped_files.paths().first()
+                && let Ok(im_temp) = Image::load_image(path)
+            {
+                image = Some(im_temp);
+                let img_ref = image.as_ref().unwrap();
+                if let Ok(tex) = rl.load_texture_from_image(&thread, img_ref) {
+                    texture = Some(tex);
 
-                            image_loaded = true;
-                            pixel_format_active = img_ref.format() as i32 - 1;
+                    image_loaded = true;
+                    pixel_format_active = img_ref.format() as i32 - 1;
 
-                            let tex_ref = texture.as_ref().unwrap();
-                            if tex_ref.height > tex_ref.width {
-                                image_scale = (screen_height - 100) as f32 / tex_ref.height as f32;
-                            } else {
-                                image_scale = (screen_width - 100) as f32 / tex_ref.width as f32;
-                            }
-                        }
+                    let tex_ref = texture.as_ref().unwrap();
+                    if tex_ref.height > tex_ref.width {
+                        image_scale = (screen_height - 100) as f32 / tex_ref.height as f32;
+                    } else {
+                        image_scale = (screen_width - 100) as f32 / tex_ref.width as f32;
                     }
                 }
             }
@@ -103,52 +102,49 @@ fn main() {
         }
 
         if btn_export_pressed {
-            if image_loaded {
-                if let Some(img) = image.as_mut() {
-                    // idiomatic: combo index 0..6 maps to PIXELFORMAT_UNCOMPRESSED_*
-                    // discriminants 1..7. Match on the index so the conversion stays
-                    // sound even if the combo's selection becomes out-of-range — no
-                    // transmute, no UB.
-                    use raylib::consts::PixelFormat::*;
-                    let pf = match pixel_format_active {
-                        0 => PIXELFORMAT_UNCOMPRESSED_GRAYSCALE,
-                        1 => PIXELFORMAT_UNCOMPRESSED_GRAY_ALPHA,
-                        2 => PIXELFORMAT_UNCOMPRESSED_R5G6B5,
-                        3 => PIXELFORMAT_UNCOMPRESSED_R8G8B8,
-                        4 => PIXELFORMAT_UNCOMPRESSED_R5G5B5A1,
-                        5 => PIXELFORMAT_UNCOMPRESSED_R4G4B4A4,
-                        _ => PIXELFORMAT_UNCOMPRESSED_R8G8B8A8,
-                    };
-                    img.set_format(pf);
+            if image_loaded && let Some(img) = image.as_mut() {
+                // idiomatic: combo index 0..6 maps to PIXELFORMAT_UNCOMPRESSED_*
+                // discriminants 1..7. Match on the index so the conversion stays
+                // sound even if the combo's selection becomes out-of-range — no
+                // transmute, no UB.
+                use raylib::consts::PixelFormat::*;
+                let pf = match pixel_format_active {
+                    0 => PIXELFORMAT_UNCOMPRESSED_GRAYSCALE,
+                    1 => PIXELFORMAT_UNCOMPRESSED_GRAY_ALPHA,
+                    2 => PIXELFORMAT_UNCOMPRESSED_R5G6B5,
+                    3 => PIXELFORMAT_UNCOMPRESSED_R8G8B8,
+                    4 => PIXELFORMAT_UNCOMPRESSED_R5G5B5A1,
+                    5 => PIXELFORMAT_UNCOMPRESSED_R4G4B4A4,
+                    _ => PIXELFORMAT_UNCOMPRESSED_R8G8B8A8,
+                };
+                img.set_format(pf);
 
-                    if file_format_active == 0 {
-                        // PNG
-                        if !file_name.ends_with(".png") {
-                            file_name.push_str(".png");
-                        }
-                        img.export_image(&file_name);
-                    } else if file_format_active == 1 {
-                        // RAW
-                        if !file_name.ends_with(".raw") {
-                            file_name.push_str(".raw");
-                        }
-                        let data_size = unsafe {
-                            // SAFETY: GetPixelDataSize is a pure function over width/height/format and
-                            // does not dereference the image data pointer.
-                            raylib::ffi::GetPixelDataSize(img.width, img.height, img.format)
-                                as usize
-                        };
-                        // SAFETY: `img.data` points to `data_size` bytes of raylib-owned image
-                        // pixel data; we read it immutably for the duration of this scope.
-                        let slice: &[u8] =
-                            unsafe { std::slice::from_raw_parts(img.data as *const u8, data_size) };
-                        if let Ok(mut f) = File::create(&file_name) {
-                            let _ = f.write_all(slice);
-                        }
-                    } else if file_format_active == 2 {
-                        // CODE
-                        img.export_image_as_code(&file_name);
+                if file_format_active == 0 {
+                    // PNG
+                    if !file_name.ends_with(".png") {
+                        file_name.push_str(".png");
                     }
+                    img.export_image(&file_name);
+                } else if file_format_active == 1 {
+                    // RAW
+                    if !file_name.ends_with(".raw") {
+                        file_name.push_str(".raw");
+                    }
+                    let data_size = unsafe {
+                        // SAFETY: GetPixelDataSize is a pure function over width/height/format and
+                        // does not dereference the image data pointer.
+                        raylib::ffi::GetPixelDataSize(img.width, img.height, img.format) as usize
+                    };
+                    // SAFETY: `img.data` points to `data_size` bytes of raylib-owned image
+                    // pixel data; we read it immutably for the duration of this scope.
+                    let slice: &[u8] =
+                        unsafe { std::slice::from_raw_parts(img.data as *const u8, data_size) };
+                    if let Ok(mut f) = File::create(&file_name) {
+                        let _ = f.write_all(slice);
+                    }
+                } else if file_format_active == 2 {
+                    // CODE
+                    img.export_image_as_code(&file_name);
                 }
             }
 

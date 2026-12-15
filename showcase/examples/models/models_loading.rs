@@ -1,30 +1,30 @@
 /*******************************************************************************************
-*
-*   raylib [models] example - loading
-*
-*   Example complexity rating: [★☆☆☆] 1/4
-*
-*   NOTE: raylib supports multiple models file formats:
-*
-*     - OBJ  > Text file format. Must include vertex position-texcoords-normals information,
-*              if .obj references some .mtl materials file, it will be tried to be loaded
-*     - GLTF/GLB > Text/binary file formats. Includes lot of information and it could
-*              also reference external files, mesh and materials data will be tried to be loaded
-*     - IQM  > Binary file format. Includes mesh vertex data but also animation data,
-*              meshes and animation data can be loaded
-*     - VOX  > Binary file format. MagikaVoxel mesh format:
-*              https://github.com/ephtracy/voxel-model/blob/master/MagicaVoxel-file-format-vox.txt
-*     - M3D  > Binary file format. Model 3D format:
-*              https://bztsrc.gitlab.io/model3d
-*
-*   Example originally created with raylib 2.0, last time updated with raylib 4.2
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2014-2025 Ramon Santamaria (@raysan5)
-*
-********************************************************************************************/
+ *
+ *   raylib [models] example - loading
+ *
+ *   Example complexity rating: [★☆☆☆] 1/4
+ *
+ *   NOTE: raylib supports multiple models file formats:
+ *
+ *     - OBJ  > Text file format. Must include vertex position-texcoords-normals information,
+ *              if .obj references some .mtl materials file, it will be tried to be loaded
+ *     - GLTF/GLB > Text/binary file formats. Includes lot of information and it could
+ *              also reference external files, mesh and materials data will be tried to be loaded
+ *     - IQM  > Binary file format. Includes mesh vertex data but also animation data,
+ *              meshes and animation data can be loaded
+ *     - VOX  > Binary file format. MagikaVoxel mesh format:
+ *              https://github.com/ephtracy/voxel-model/blob/master/MagicaVoxel-file-format-vox.txt
+ *     - M3D  > Binary file format. Model 3D format:
+ *              https://bztsrc.gitlab.io/model3d
+ *
+ *   Example originally created with raylib 2.0, last time updated with raylib 4.2
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2014-2025 Ramon Santamaria (@raysan5)
+ *
+ ********************************************************************************************/
 
 use raylib::consts::MaterialMapIndex::MATERIAL_MAP_ALBEDO;
 use raylib::prelude::*;

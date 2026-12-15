@@ -1,19 +1,19 @@
 /*******************************************************************************************
-*
-*   raygui - custom sliders
-*
-*   DEPENDENCIES:
-*       raylib 4.0  - Windowing/input management and drawing.
-*       raygui 3.0  - Immediate-mode GUI controls.
-*
-*   COMPILATION (Windows - MinGW):
-*       gcc -o $(NAME_PART).exe $(FILE_NAME) -I../../src -lraylib -lopengl32 -lgdi32 -std=c99
-*
-*   LICENSE: zlib/libpng
-*
-*   Copyright (c) 2016-2024 Ramon Santamaria (@raysan5)
-*
-**********************************************************************************************/
+ *
+ *   raygui - custom sliders
+ *
+ *   DEPENDENCIES:
+ *       raylib 4.0  - Windowing/input management and drawing.
+ *       raygui 3.0  - Immediate-mode GUI controls.
+ *
+ *   COMPILATION (Windows - MinGW):
+ *       gcc -o $(NAME_PART).exe $(FILE_NAME) -I../../src -lraylib -lopengl32 -lgdi32 -std=c99
+ *
+ *   LICENSE: zlib/libpng
+ *
+ *   Copyright (c) 2016-2024 Ramon Santamaria (@raysan5)
+ *
+ **********************************************************************************************/
 
 // SIMPLIFIED: The C original defines six custom slider controls (vertical/horizontal × normal/bar/pro
 // × owning) that reach into raygui internals (`guiState`, `guiLocked`, `guiAlpha`, `GuiDrawRectangle`,

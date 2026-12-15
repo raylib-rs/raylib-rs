@@ -1,17 +1,17 @@
 /*******************************************************************************************
-*
-*   raylib [audio] example - stream effects
-*
-*   Example complexity rating: [★★★★] 4/4
-*
-*   Example originally created with raylib 4.2, last time updated with raylib 5.0
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*   Copyright (c) 2022-2025 Ramon Santamaria (@raysan5)
-*
-********************************************************************************************/
+ *
+ *   raylib [audio] example - stream effects
+ *
+ *   Example complexity rating: [★★★★] 4/4
+ *
+ *   Example originally created with raylib 4.2, last time updated with raylib 5.0
+ *
+ *   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
+ *   BSD-like license that allows static linking with closed source software
+ *
+ *   Copyright (c) 2022-2025 Ramon Santamaria (@raysan5)
+ *
+ ********************************************************************************************/
 
 // Rust: the safe `attach_audio_stream_processor_to_music` API returns a pinned
 // guard that borrows the music + closure for its lifetime — that lifetime gets
