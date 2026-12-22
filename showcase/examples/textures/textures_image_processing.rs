@@ -139,7 +139,7 @@ fn main() {
                 x if x == ImageProcess::ColorGrayscale as i32 => im_copy.color_grayscale(),
                 x if x == ImageProcess::ColorTint as i32 => im_copy.color_tint(Color::GREEN),
                 x if x == ImageProcess::ColorInvert as i32 => im_copy.color_invert(),
-                x if x == ImageProcess::ColorContrast as i32 => im_copy.color_contrast(-40.0),
+                x if x == ImageProcess::ColorContrast as i32 => im_copy.color_contrast(-40),
                 x if x == ImageProcess::ColorBrightness as i32 => im_copy.color_brightness(-80),
                 x if x == ImageProcess::GaussianBlur as i32 => im_copy.blur_gaussian(10),
                 x if x == ImageProcess::FlipVertical as i32 => im_copy.flip_vertical(),

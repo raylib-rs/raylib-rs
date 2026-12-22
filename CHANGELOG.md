@@ -1,5 +1,27 @@
 # raylib-rs Changelog
 
+## 6.2.0 - Unreleased
+
+Upgrade from raylib 6.0 to raylib 6.2.
+
+### Highlights
+
+- `core::callbacks`:
+  - Change  `custom_save_file_data_callback` to take `buffer` as `const`
+    - [Upstream commit introducing the change](https://github.com/raysan5/raylib/commit/3b70f83c7d77bb839f30e5c7c17a9ba41003a620)
+- `core::drawing`:
+  - Rename `GetSplinePointBezierQuad` to `GetSplinePointBezierQuadratic`
+    - [Upstream commit introducing the change](https://github.com/raysan5/raylib/commit/98efce4b0d2b717c9abd4df1e07bfcb6e98a643a)
+- `core::textures`:
+  - Rename `ImageDrawTriangleEx` to `ImageDrawTriangleGradient`
+    - [Upstream commit introducing the change](https://github.com/raysan5/raylib/commit/3d2008c70b4eaf631a99a9ed9a8c7328327694b0)
+  - Rename `ImageDrawRectangleLines` to `ImageDrawRectangleLinesEx`
+    - [Upstream commit introducing the change](https://github.com/raysan5/raylib/commit/0e68f812b5a487424f0839cb0f1ed78df90845dd)
+  - Change `ImageColorContrast` to take `contrast` as `int`
+    - [Upstream commit introducing the change](https://github.com/raysan5/raylib/commit/c9c26d80714bf8bbe3dfb45bd11f02411f6dfca6)
+  - Refactor `ImageDraw` usage to `ImageDrawImagePro` with zero origin and rotation (like upstream)
+    - [Upstream commit introducing the change](https://github.com/raysan5/raylib/commit/aebfd788c7b343242ba6bb3f745a9277d57ff1b3)
+
 ## 6.0.0 — 2026-06-09
 
 Upgrade from raylib 5.x to **raylib 6.0**. MSRV is **1.88** (edition 2024).

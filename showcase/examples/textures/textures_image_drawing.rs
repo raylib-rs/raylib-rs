@@ -44,7 +44,6 @@ fn main() {
     // Draw one image over the other with a scaling of 1.5f
     parrots.draw(
         &cat,
-        Rectangle::new(0.0, 0.0, cat.width() as f32, cat.height() as f32),
         Rectangle::new(
             30.0,
             40.0,

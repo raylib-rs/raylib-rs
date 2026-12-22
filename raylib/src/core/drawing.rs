@@ -2208,7 +2208,7 @@ pub trait RaylibDraw {
         p3: impl Into<Vector2>,
         t: f32,
     ) -> Vector2 {
-        unsafe { ffi::GetSplinePointBezierQuad(p1.into(), c2.into(), p3.into(), t) }
+        unsafe { ffi::GetSplinePointBezierQuadratic(p1.into(), c2.into(), p3.into(), t) }
     }
 
     /// Get (evaluate) spline point: Cubic Bezier

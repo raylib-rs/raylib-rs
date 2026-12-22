@@ -93,7 +93,7 @@ pub unsafe extern "C" fn custom_trace_log_callback(level: TraceLogLevel, text: *
 
 extern "C" fn custom_save_file_data_callback(
     path: *const c_char,
-    buffer: *mut c_void,
+    buffer: *const c_void,
     size: c_int,
 ) -> bool {
     let save_file_data = save_file_data_callback().expect("no callback");
